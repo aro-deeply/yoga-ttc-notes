@@ -969,6 +969,14 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
 
 /* 공통: 마지막 줄에 짧은 말이 혼자 남지 않게 (지원 브라우저) */
 .hb-doc p,.hb-doc li,.hb-doc dd,.hb-doc td,.hb-doc figcaption,.hb-key,.hb-doc .ln,.p2-glance span,.hb-note,.an-s{text-wrap:pretty}
+/* ===== 내용 덩어리 구분 (11/30): 소제목 표시를 키우고 앞뒤 간격 벌림, 사이트 전체 ===== */
+.hb-doc>.hb-sec+.hb-sec{padding-top:30px;margin-top:12px}
+.hb-sec>h4,.hb-sub>h4{font-size:17px;line-height:1.4;padding:2px 0 2px 11px;border-left:3px solid var(--orange)}
+.hb-sec>h4:not(:first-child){margin-top:22px}
+.hb-sec>.hb-sub{margin-top:18px}
+.hb-sec>h4+*,.hb-sub>h4+*{margin-top:2px}
+.hb-sec>h3+.hb-sub,.hb-sec>h3+h4{margin-top:4px}
+@media (max-width:600px){.hb-sec>h4,.hb-sub>h4{font-size:16.5px}.hb-sec>h4:not(:first-child){margin-top:20px}}
 </style>
 </head>
 <body>

@@ -115,6 +115,9 @@ p,li{text-wrap:pretty}
 .side button:hover{background:var(--surface)}
 .side button[aria-current="true"]{background:var(--surface-2);color:var(--ink);font-weight:600}
 .side button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.side a.lk{display:block;padding:6px 10px;border-radius:8px;font-size:14.5px;line-height:1.45;color:var(--ink-2);text-decoration:none}
+.side a.lk:hover{background:var(--surface)}
+.side a.lk:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .side-foot{margin-top:auto;padding:16px 10px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--muted)}
 .side-foot b{display:block;color:var(--ink-2);font-weight:600}
 .side-foot p{margin:8px 0 0;color:var(--faint)}
@@ -1068,6 +1071,10 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
       <button type="button" data-view="d1129">수업 정리</button>
       <button type="button" data-view="d1129a">아사나 수업 정리</button>
       <button type="button" data-view="d1129s">시퀀싱 과제 참고</button>
+    </div>
+    <div class="grp">
+      <p class="grp-h">12월 2일 수 <span>외우기</span></p>
+      <a class="lk" href="cue-app/">빈야사 0 큐잉 외우기 (앱)</a>
     </div>
     <div class="grp inst-grp" id="inst-grp" hidden>
       <button type="button" class="inst" id="inst-btn" aria-expanded="false" aria-controls="inst-how"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5 7l3 3 3-3M3 12.5h10"/></svg>앱으로 설치하기</button>

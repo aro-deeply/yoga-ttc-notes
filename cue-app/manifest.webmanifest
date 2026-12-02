@@ -4,7 +4,7 @@
   "description": "숨쉬는고래 요가 TTC 빈야사 0 안내 큐잉과 세부큐잉 외우기",
   "lang": "ko",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./?app=cue",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",

@@ -1088,6 +1088,8 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
 .fr-pick input[type=file]{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .fr-pick label:focus-within{outline:2px solid var(--ink);outline-offset:2px;border-radius:999px}
 .fr-err{margin:0;min-height:0;font-size:13.5px;color:var(--red)}
+.fr-draft{padding:10px 12px;background:var(--surface);border-radius:10px;color:var(--ink-2)}
+.fr-link{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-weight:600}
 .fr-note{margin:0 0 18px;font-size:13px;line-height:1.6;color:var(--muted)}
 @media (max-width:600px){
   .fr-list{grid-template-columns:1fr}
@@ -6488,12 +6490,13 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
 
   /* ---- 창 ---- */
   var X='<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
-  function dialog(title){
+  function dialog(title,sticky){
     var d=el('dialog','fr-dlg'),h=el('div','fr-dh'),x=el('button','fr-x');
     h.appendChild(el('b',null,title));x.type='button';x.setAttribute('aria-label','닫기');x.innerHTML=X;h.appendChild(x);
     var body=el('div','fr-db'),foot=el('div','fr-df');d.appendChild(h);d.appendChild(body);d.appendChild(foot);
     x.addEventListener('click',function(){d.close();});
-    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+    if(sticky)d.addEventListener('cancel',function(e){e.preventDefault();});
+    else d.addEventListener('click',function(e){if(e.target===d)d.close();});
     d.addEventListener('close',function(){d.remove();document.documentElement.style.overflow='';});
     document.body.appendChild(d);document.documentElement.style.overflow='hidden';
     return {d:d,body:body,foot:foot,open:function(){d.showModal();body.scrollTop=0;}};
@@ -6578,7 +6581,9 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
 
   function openForm(it,key){
     var D=it?it.data:{},editing=!!it;
-    var w=dialog(editing?'내 소개 고치기':'내 소개 쓰기');
+    var w=dialog(editing?'내 소개 고치기':'내 소개 쓰기',true);
+    var DK='hb-fr-draft-'+(editing?it.id:'new'),draft=null;
+    try{draft=JSON.parse(localStorage.getItem(DK)||'null');}catch(e){}
     var f=el('form','fr-form');f.noValidate=true;f.autocomplete='off';
     var F={};
     var g1=group(f,'기본 정보');
@@ -6603,10 +6608,10 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
       var fl=file.files&&file.files[0];if(!fl)return;er.textContent='';pt.textContent='준비 중…';
       Promise.all([resize(fl,200,true,.8),resize(fl,1000,false,.82)]).then(function(r){
         var th=r[0];if(th.length>44000)return resize(fl,160,true,.7).then(function(t2){return [t2,r[1]];});return r;
-      }).then(function(r){photo={thumb:r[0],photo:r[1]};removePhoto=false;setPrev(r[0]);pt.textContent='사진 바꾸기';rm.hidden=false;},function(e){er.textContent=e.message;pt.textContent='사진 고르기';});
+      }).then(function(r){photo={thumb:r[0],photo:r[1]};removePhoto=false;setPrev(r[0]);pt.textContent='사진 바꾸기';rm.hidden=false;saveDraft();},function(e){er.textContent=e.message;pt.textContent='사진 고르기';});
       file.value='';
     });
-    rm.addEventListener('click',function(){photo=null;removePhoto=true;setPrev('');rm.hidden=true;pt.textContent='사진 고르기';});
+    rm.addEventListener('click',function(){photo=null;removePhoto=true;setPrev('');rm.hidden=true;pt.textContent='사진 고르기';saveDraft();});
     var g4=group(f,'더 적기','선택');
     F.why=field(g4,{name:'why',label:'요가를 시작한 계기',type:'area',max:600,value:D.why});
     var two2=el('div','fr-two');g4.appendChild(two2);
@@ -6619,11 +6624,24 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     var pin=field(g5,{name:'pin',label:editing?'새 수정 번호':'수정 번호',req:!editing,type:'password',mode:'numeric',max:4,ph:'숫자 4자리',auto:'new-password',help:'다른 기기에서 고칠 때 필요해요.'});
     pin.pattern='[0-9]*';
     var er=el('p','fr-err');er.setAttribute('aria-live','polite');w.foot.appendChild(er);
+    function saveDraft(){
+      var o={f:{},photo:photo,removePhoto:removePhoto};Object.keys(F).forEach(function(k){o.f[k]=F[k].value;});
+      try{localStorage.setItem(DK,JSON.stringify(o));}catch(e){try{o.photo=null;localStorage.setItem(DK,JSON.stringify(o));}catch(x){}}
+    }
+    function clearDraft(){try{localStorage.removeItem(DK);}catch(e){}}
+    if(draft&&draft.f){
+      Object.keys(F).forEach(function(k){if(typeof draft.f[k]==='string')F[k].value=draft.f[k];});
+      if(draft.photo&&draft.photo.thumb){photo=draft.photo;setPrev(photo.thumb);pt.textContent='사진 바꾸기';rm.hidden=false;}
+      else if(draft.removePhoto){removePhoto=true;setPrev('');rm.hidden=true;}
+      var nt=el('p','fr-note fr-draft','쓰던 내용을 불러왔어요. ');var rs=el('button','fr-link','처음부터 다시 쓰기');rs.type='button';
+      rs.addEventListener('click',function(){clearDraft();w.d.close();openForm(it,key);});nt.appendChild(rs);f.insertBefore(nt,f.firstChild);
+    }
+    f.addEventListener('input',saveDraft);f.addEventListener('change',saveDraft);
     w.body.appendChild(f);
     if(editing){var del=el('button','fr-btn warn sp','지우기');del.type='button';w.foot.appendChild(del);
       del.addEventListener('click',function(){
         if(del.getAttribute('data-sure')!=='1'){del.setAttribute('data-sure','1');del.textContent='한 번 더 누르면 지워져요';return;}
-        del.disabled=true;call({action:'delete',id:it.id,key:key}).then(function(){setMine(it.id,null);items=items.filter(function(x){return x.id!==it.id;});render();w.d.close();},function(e){er.textContent=e.message;del.disabled=false;});
+        del.disabled=true;call({action:'delete',id:it.id,key:key}).then(function(){clearDraft();setMine(it.id,null);items=items.filter(function(x){return x.id!==it.id;});render();w.d.close();},function(e){er.textContent=e.message;del.disabled=false;});
       });}
     var cancel=el('button','fr-btn','닫기');cancel.type='button';cancel.addEventListener('click',function(){w.d.close();});w.foot.appendChild(cancel);
     var save=el('button','fr-btn pri',editing?'저장하기':'올리기');save.type='button';w.foot.appendChild(save);
@@ -6637,7 +6655,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
       if(photo){o.thumb=photo.thumb;o.photo=photo.photo;}else if(removePhoto)o.removePhoto=true;
       save.disabled=true;save.textContent=editing?'저장하는 중…':'올리는 중…';
       call(o).then(function(j){
-        setMine(j.id,j.key);
+        clearDraft();setMine(j.id,j.key);
         var i=items.findIndex(function(x){return x.id===j.id;});if(i>=0)items[i]=j.item;else items.push(j.item);
         render();w.d.close();say(editing?'저장했어요.':'올렸어요.');
         setTimeout(function(){if(msgEl.textContent==='저장했어요.'||msgEl.textContent==='올렸어요.')say('');},5000);

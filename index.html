@@ -1017,7 +1017,7 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
 .fr-sort button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .fr-msg{display:block;margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--surface);font-size:14.5px;color:var(--ink-2)}
 .fr-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.fr-card{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg)}
+.fr-card{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg)}
 .fr-card:hover{border-color:var(--line-2);background:var(--surface)}
 .fr-card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .fr-ph{flex:none;width:64px;height:64px;border-radius:50%;background:var(--surface-2);object-fit:cover;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--muted);overflow:hidden}
@@ -5161,15 +5161,11 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
   <div class="hb-vhead">
     <span class="ey">12기 동기</span>
     <h2>동기 소개</h2>
-    <p>안 적고 싶은 것들은 당연히 안 적어도 되어요! ㅎㅎ</p>
+    <p>적고 싶지 않은 항목들은 당연히 안 적어도 되어요! ㅎㅎ</p>
   </div>
   <div class="fr-bar">
     <button type="button" class="fr-btn pri" id="fr-write">내 소개 쓰기</button>
     <span class="fr-count" id="fr-count" aria-live="polite"></span>
-    <div class="fr-sort" role="group" aria-label="정렬">
-      <button type="button" data-sort="new" aria-pressed="true">올린 순</button>
-      <button type="button" data-sort="age" aria-pressed="false">나이 순</button>
-    </div>
   </div>
   <div class="fr-msg" id="fr-msg" hidden></div>
   <ul class="fr-list" id="fr-list"></ul>
@@ -6467,8 +6463,8 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
       if(it.data.birth)nm.appendChild(el('small',null,yy(it.data.birth)));
       if(m[it.id])nm.appendChild(el('span','fr-mine','내 소개'));
       tx.appendChild(nm);
-      tx.appendChild(el('span','fr-sub',[it.data.job,it.data.region].filter(Boolean).join(' · ')));
-      tx.appendChild(el('span','fr-in',it.data.intro));
+      var sub=[it.data.job,it.data.region].filter(Boolean).join(' · ');if(sub)tx.appendChild(el('span','fr-sub',sub));
+      if(it.data.intro)tx.appendChild(el('span','fr-in',it.data.intro));
       b.appendChild(tx);b.addEventListener('click',function(){openDetail(it.id);});
       li.appendChild(b);listEl.appendChild(li);
     });
@@ -6489,7 +6485,6 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     f.addEventListener('submit',function(e){e.preventDefault();var v=(i.value||'').trim().toLowerCase();if(!v)return;try{localStorage.setItem('hb-ai-pw',v);}catch(x){}load(true);});
     msgEl.appendChild(f);
   }
-  [].forEach.call(view.querySelectorAll('.fr-sort button'),function(b){b.addEventListener('click',function(){sort=b.getAttribute('data-sort');[].forEach.call(view.querySelectorAll('.fr-sort button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});});
 
   /* ---- 창 ---- */
   var X='<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
@@ -6586,13 +6581,13 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     var w=dialog(editing?'내 소개 고치기':'내 소개 쓰기');
     var f=el('form','fr-form');f.noValidate=true;f.autocomplete='off';
     var F={};
-    var g1=group(f,'기본 정보','* 필수');
+    var g1=group(f,'기본 정보');
     F.name=field(g1,{name:'name',label:'이름',req:true,max:30,ph:'부르는 이름',value:D.name,auto:'off'});
     var two=el('div','fr-two');g1.appendChild(two);
-    F.birth=field(two,{name:'birth',label:'출생연도',req:true,type:'year',value:D.birth});
-    F.region=field(two,{name:'region',label:'사는 지역',req:true,max:40,ph:'예: 서울 마포구',value:D.region});
-    F.job=field(g1,{name:'job',label:'하는 일',req:true,max:60,ph:'예: 회사원, 필라테스 강사',value:D.job});
-    F.intro=field(g1,{name:'intro',label:'한 줄 소개',req:true,max:120,value:D.intro});
+    F.birth=field(two,{name:'birth',label:'출생연도',type:'year',value:D.birth});
+    F.region=field(two,{name:'region',label:'사는 지역',max:40,ph:'예: 서울 마포구',value:D.region});
+    F.job=field(g1,{name:'job',label:'하는 일',max:60,ph:'예: 회사원, 필라테스 강사',value:D.job});
+    F.intro=field(g1,{name:'intro',label:'나의 소개',type:'area',rows:5,max:2000,value:D.intro});
     var g2=group(f,'연락처');
     F.phone=field(g2,{name:'phone',label:'전화번호',type:'tel',mode:'tel',max:20,ph:'010-0000-0000',value:D.phone,auto:'off'});
     F.insta=field(g2,{name:'insta',label:'인스타 아이디',prefix:'@',max:40,value:D.insta,auto:'off'});
@@ -6634,8 +6629,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     var save=el('button','fr-btn pri',editing?'저장하기':'올리기');save.type='button';w.foot.appendChild(save);
     function submit(e){
       if(e)e.preventDefault();er.textContent='';
-      var miss=['name','birth','region','job','intro'].filter(function(k){return !F[k].value.trim();});
-      if(miss.length){er.textContent='* 필수 항목을 채워 주세요.';F[miss[0]].focus();return;}
+      if(!F.name.value.trim()){er.textContent='이름을 적어 주세요.';F.name.focus();return;}
       var pv=pin.value.trim();
       if((!editing||pv)&&!/^\d{4}$/.test(pv)){er.textContent='수정 번호는 숫자 4자리예요.';pin.focus();return;}
       var data={};Object.keys(F).forEach(function(k){data[k]=F[k].value.trim();});data.insta=data.insta.replace(/^@+/,'');

@@ -6556,7 +6556,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     if(o.type==='year'){inp=el('select');var op=el('option',null,'선택');op.value='';inp.appendChild(op);for(var y=NOW_Y-15;y>=1945;y--){var p=el('option',null,y+'년');p.value=String(y);inp.appendChild(p);}}
     else if(o.type==='area'){inp=el('textarea');inp.rows=o.rows||3;}
     else{inp=el('input');inp.type=o.type||'text';}
-    inp.name=o.name;if(o.max)inp.maxLength=o.max;if(o.ph)inp.placeholder=o.ph;if(o.req)inp.required=true;if(o.mode)inp.inputMode=o.mode;if(o.auto)inp.autocomplete=o.auto;
+    inp.name=o.name;if(o.max){if(o.type==='area')inp.setAttribute('data-max',o.max);else inp.maxLength=o.max;}if(o.ph)inp.placeholder=o.ph;if(o.req)inp.required=true;if(o.mode)inp.inputMode=o.mode;if(o.auto)inp.autocomplete=o.auto;
     if(o.value)inp.value=o.value;
     if(o.prefix){var w=el('div','fr-at');w.appendChild(el('b',null,o.prefix));w.appendChild(inp);lab.appendChild(w);}else lab.appendChild(inp);
     if(o.help)lab.appendChild(el('small',null,o.help));
@@ -6590,9 +6590,9 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     F.name=field(g1,{name:'name',label:'이름',req:true,max:30,ph:'부르는 이름',value:D.name,auto:'off'});
     var two=el('div','fr-two');g1.appendChild(two);
     F.birth=field(two,{name:'birth',label:'출생연도',type:'year',value:D.birth});
-    F.region=field(two,{name:'region',label:'사는 지역',max:40,ph:'예: 서울 마포구',value:D.region});
-    F.job=field(g1,{name:'job',label:'하는 일',max:60,ph:'예: 회사원, 필라테스 강사',value:D.job});
-    F.intro=field(g1,{name:'intro',label:'나의 소개',type:'area',rows:5,max:2000,value:D.intro});
+    F.region=field(two,{name:'region',label:'사는 지역',max:60,ph:'예: 서울 마포구',value:D.region});
+    F.job=field(g1,{name:'job',label:'하는 일',max:100,ph:'예: 회사원, 필라테스 강사',value:D.job});
+    F.intro=field(g1,{name:'intro',label:'나의 소개',type:'area',rows:5,max:5000,value:D.intro});
     var g2=group(f,'연락처');
     F.phone=field(g2,{name:'phone',label:'전화번호',type:'tel',mode:'tel',max:20,ph:'010-0000-0000',value:D.phone,auto:'off'});
     F.insta=field(g2,{name:'insta',label:'인스타 아이디',prefix:'@',max:40,value:D.insta,auto:'off'});
@@ -6613,13 +6613,13 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     });
     rm.addEventListener('click',function(){photo=null;removePhoto=true;setPrev('');rm.hidden=true;pt.textContent='사진 고르기';saveDraft();});
     var g4=group(f,'더 적기','선택');
-    F.why=field(g4,{name:'why',label:'요가를 시작한 계기',type:'area',max:600,value:D.why});
+    F.why=field(g4,{name:'why',label:'요가를 시작한 계기',type:'area',max:5000,value:D.why});
     var two2=el('div','fr-two');g4.appendChild(two2);
-    F.likePose=field(two2,{name:'likePose',label:'좋아하는 아사나',max:100,value:D.likePose});
-    F.hardPose=field(two2,{name:'hardPose',label:'어려운 아사나',max:100,value:D.hardPose});
-    F.moment=field(g4,{name:'moment',label:'TTC에서 기억에 남는 순간',type:'area',max:600,value:D.moment});
-    F.wantClass=field(g4,{name:'wantClass',label:'앞으로 하고 싶은 수업',type:'area',rows:2,max:400,value:D.wantClass});
-    F.toFriends=field(g4,{name:'toFriends',label:'동기들에게 한마디',type:'area',max:600,value:D.toFriends});
+    F.likePose=field(two2,{name:'likePose',label:'좋아하는 아사나',max:300,value:D.likePose});
+    F.hardPose=field(two2,{name:'hardPose',label:'어려운 아사나',max:300,value:D.hardPose});
+    F.moment=field(g4,{name:'moment',label:'TTC에서 기억에 남는 순간',type:'area',max:5000,value:D.moment});
+    F.wantClass=field(g4,{name:'wantClass',label:'앞으로 하고 싶은 수업',type:'area',rows:2,max:5000,value:D.wantClass});
+    F.toFriends=field(g4,{name:'toFriends',label:'동기들에게 한마디',type:'area',max:5000,value:D.toFriends});
     var g5=group(f,'수정 번호',editing?'바꿀 때만':null);
     var pin=field(g5,{name:'pin',label:editing?'새 수정 번호':'수정 번호',req:!editing,type:'password',mode:'numeric',max:4,ph:'숫자 4자리',auto:'new-password',help:'다른 기기에서 고칠 때 필요해요.'});
     pin.pattern='[0-9]*';
@@ -6648,6 +6648,8 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     function submit(e){
       if(e)e.preventDefault();er.textContent='';
       if(!F.name.value.trim()){er.textContent='이름을 적어 주세요.';F.name.focus();return;}
+      var over=Object.keys(F).filter(function(k){var m=+F[k].getAttribute('data-max');return m&&F[k].value.trim().length>m;})[0];
+      if(over){er.textContent='한 칸에 '+F[over].getAttribute('data-max')+'자까지 적을 수 있어요. 지금 '+F[over].value.trim().length+'자예요.';F[over].focus();return;}
       var pv=pin.value.trim();
       if((!editing||pv)&&!/^\d{4}$/.test(pv)){er.textContent='수정 번호는 숫자 4자리예요.';pin.focus();return;}
       var data={};Object.keys(F).forEach(function(k){data[k]=F[k].value.trim();});data.insta=data.insta.replace(/^@+/,'');

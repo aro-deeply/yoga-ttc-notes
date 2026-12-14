@@ -1003,6 +1003,100 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
 .hb-sec>h4+*,.hb-sub>h4+*{margin-top:2px}
 .hb-sec>h3+.hb-sub,.hb-sec>h3+h4{margin-top:4px}
 @media (max-width:600px){.hb-sec>h4,.hb-sub>h4{font-size:16.5px}.hb-sec>h4:not(:first-child){margin-top:20px}}
+/* ===== 동기 소개 ===== */
+.fr{word-break:keep-all;overflow-wrap:break-word}
+.fr .hb-vhead{margin-bottom:22px}
+.fr-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.fr-btn{height:42px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;background:var(--bg);color:var(--ink);font:600 14.5px var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.fr-btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fr-btn.warn{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.fr-btn:disabled{opacity:.5;cursor:default}
+.fr-count{font-size:14px;color:var(--muted)}
+.fr-sort{margin-left:auto;display:flex;background:var(--surface);border-radius:999px;padding:3px}
+.fr-sort button{border:0;background:none;height:32px;padding:0 13px;border-radius:999px;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}
+.fr-sort button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.fr-msg{display:block;margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--surface);font-size:14.5px;color:var(--ink-2)}
+.fr-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.fr-card{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg)}
+.fr-card:hover{border-color:var(--line-2);background:var(--surface)}
+.fr-card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fr-ph{flex:none;width:64px;height:64px;border-radius:50%;background:var(--surface-2);object-fit:cover;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--muted);overflow:hidden}
+.fr-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.fr-nm{font-size:16.5px;font-weight:700;line-height:1.35}
+.fr-nm small{margin-left:6px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.fr-mine{margin-left:6px;font-size:11.5px;font-weight:600;color:var(--hand);background:var(--hand-soft);padding:2px 7px;border-radius:999px;vertical-align:2px}
+.fr-sub{font-size:13.5px;color:var(--muted);line-height:1.45}
+.fr-in{font-size:14.5px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fr-pw{display:flex;flex-direction:column;gap:8px}
+.fr-pw-row{display:flex;gap:8px}
+.fr-pw input{flex:1;min-width:0;height:42px;border:1px solid var(--line-2);border-radius:10px;padding:0 12px;font:400 16px var(--sans);background:var(--bg);color:var(--ink)}
+.fr-foot{margin:22px 0 0;font-size:13px;color:var(--faint);line-height:1.6}
+.fr-empty{grid-column:1/-1;padding:28px 16px;text-align:center;color:var(--muted);font-size:14.5px;border:1px dashed var(--line-2);border-radius:14px}
+
+/* 창 (자세히 보기, 쓰기) */
+.fr-dlg{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.35);font-family:var(--sans);word-break:keep-all;overflow-wrap:break-word}
+.fr-dlg::backdrop{background:rgba(20,20,18,.45)}
+.fr-dlg[open]{display:flex;flex-direction:column}
+.fr-dh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 20px;border-bottom:1px solid var(--line)}
+.fr-dh b{font-size:16px;flex:1}
+.fr-x{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
+.fr-x:hover{background:var(--surface)}
+.fr-x:focus-visible{outline:2px solid var(--ink)}
+.fr-db{overflow-y:auto;padding:18px 20px 20px;overscroll-behavior:contain}
+.fr-df{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.fr-df .sp{margin-right:auto}
+.fr-df .fr-err{flex:1 1 100%;text-align:right}
+.fr-df .fr-err:empty{display:none}
+
+/* 자세히 보기 */
+.fr-top{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.fr-top .fr-ph{width:84px;height:84px;font-size:30px;cursor:zoom-in}
+.fr-top .fr-ph.no{cursor:default}
+.fr-top h3{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.02em}
+.fr-top h3 small{margin-left:6px;font-size:14.5px;font-weight:500;color:var(--muted)}
+.fr-top p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+.fr-big{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:var(--surface);margin-bottom:16px}
+.fr-one{margin:0 0 16px;padding:12px 14px;background:var(--surface);border-radius:10px;font-size:15.5px;line-height:1.6;white-space:pre-line}
+.fr-ct{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.fr-ct div{display:flex;align-items:center;gap:8px;font-size:15px}
+.fr-ct .k{width:4.2em;flex:none;font-size:13px;color:var(--muted)}
+.fr-ct a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.fr-ct .cp{all:unset;cursor:pointer;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.fr-qa{margin:0;display:flex;flex-direction:column;gap:14px}
+.fr-qa dt{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.fr-qa dd{margin:0;font-size:15px;line-height:1.65;white-space:pre-line}
+
+/* 쓰기 */
+.fr-form fieldset{border:0;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:12px}
+.fr-form legend{padding:0;margin-bottom:10px;font-size:15px;font-weight:700}
+.fr-form legend small{margin-left:6px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.fr-f{display:flex;flex-direction:column;gap:5px}
+.fr-f>span{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.fr-f>span i{font-style:normal;font-weight:500;color:var(--red);margin-left:3px}
+.fr-f input,.fr-f select,.fr-f textarea{width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;font:400 16px/1.5 var(--sans);background:var(--bg);color:var(--ink)}
+.fr-f input,.fr-f select{height:44px;padding-block:0}
+.fr-f textarea{min-height:80px;resize:vertical}
+.fr-f input:focus,.fr-f select:focus,.fr-f textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:transparent}
+.fr-f small{font-size:12.5px;color:var(--faint);line-height:1.5}
+.fr-at{display:flex;align-items:center}
+.fr-at b{height:44px;display:grid;place-items:center;padding:0 10px 0 12px;border:1px solid var(--line-2);border-right:0;border-radius:10px 0 0 10px;background:var(--surface);color:var(--muted);font-weight:500}
+.fr-at input{border-radius:0 10px 10px 0}
+.fr-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr-pick{display:flex;align-items:center;gap:14px}
+.fr-pick .fr-ph{width:72px;height:72px}
+.fr-pick label{position:relative}
+.fr-pick input[type=file]{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.fr-pick label:focus-within{outline:2px solid var(--ink);outline-offset:2px;border-radius:999px}
+.fr-err{margin:0;min-height:0;font-size:13.5px;color:var(--red)}
+.fr-note{margin:0 0 18px;font-size:13px;line-height:1.6;color:var(--muted)}
+@media (max-width:600px){
+  .fr-list{grid-template-columns:1fr}
+  .fr-bar .fr-btn.pri{flex:1 1 100%}
+  .fr-dlg{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .fr-two{grid-template-columns:1fr}
+  .fr-db{padding:16px 18px 18px}
+  .fr-df{padding-inline:18px}
+}
 </style>
 </head>
 <body>
@@ -1033,6 +1127,10 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
     <div class="find" role="search">
       <div class="find-box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><input type="search" id="find-q" placeholder="자료 전체에서 찾기" aria-label="자료 전체에서 찾기" autocomplete="off"><button type="button" class="find-x" id="find-x" aria-label="지우기" hidden>×</button></div>
       <div class="find-res" id="find-res" hidden></div>
+    </div>
+    <div class="grp">
+      <p class="grp-h">12기 동기 <span>수료 전에</span></p>
+      <button type="button" data-view="friends">동기 소개</button>
     </div>
     <div class="grp">
       <p class="grp-h">10월 11일 일</p>
@@ -5059,6 +5157,24 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
     <section class="an-sec" id="h200"><div class="an-h"><span class="n">00</span><h3>오늘 수업, 한 장으로 보기</h3><span class="pg">교재 174~188쪽</span></div><div class="an-flow an5-flow"><div class="an-step"><span class="k">1</span><p><b>손은 발과 닮았어요.</b> 손목뼈 8, 손허리뼈 5, 손가락뼈 14개이고 세 아치가 손바닥의 오목한 형태를 만들어요.</p></div><div class="an-step"><span class="k">2</span><p><b>바닥을 짚을 때는</b> 손가락 뿌리(중수골 머리)가 뜨지 않게, 네 구역의 접촉을 살펴요.</p></div><div class="an-step"><span class="k">3</span><p><b>손목은 꺾이고, 전완은 돌아가요.</b> 굴곡·신전·요측편위·척측편위와 회내·회외는 다른 움직임이에요.</p></div><div class="an-step"><span class="k">4</span><p><b>손목 근육도 붙는 곳과 지나가는 길로</b> 하는 일을 알 수 있어요. 1회차 종아리와 같은 원리예요.</p></div><div class="an-step"><span class="k">5</span><p><b>신경가동술은</b> 신경이 주변 조직 사이에서 미끄러지는 능력을 되찾도록 돕는 수업 내용이에요.</p></div><div class="an-step"><span class="k">6</span><p><b>견갑골은 흉곽 위를 미끄러지며</b> 오르내리고(거상·하강), 앞뒤로 가고(전인·후인), 돌아가요(상·하방회전).</p></div><div class="an-step"><span class="k">7</span><p><b>서로 다른 방향의 당김이</b> 전거근과 승모근 위·아래가 함께 견갑골의 상방회전에 협력할 수 있어요(힘의 짝).</p></div></div><div class="an-gray"><h5>이 단원에서 계속 반복되는 관점 (교재)</h5><ul><li>아치선은 방향과 높이를 안내하는 선이며, 근육·힘줄·힘·압력선이 아니다(175쪽).</li><li>접촉 구역은 균등 압력의 네 점이 아니다. 눈으로는 압력의 정확한 크기를 알 수 없고, 압력의 느낌은 수행자의 보고다(176쪽).</li><li>높은 아치를 고정하는 것이 지지의 목표는 아니다. 손이 움직이지 않는다고 손목 주변 근육이 쉬고 있다는 뜻은 아니다(176, 178쪽).</li></ul></div><h4 class="an5-th">먼저 이 단어만</h4><div class="hb-tw"><table><tbody><tr><td><b>요측 · 척측</b></td><td>노뼈 쪽(엄지 쪽) · 자뼈 쪽(새끼 쪽)</td></tr><tr><td><b>수근 · 굴근 · 신근</b></td><td>손목 · 굽히는 근육 · 펴는 근육</td></tr><tr><td><b>요골 · 척골</b></td><td>전완의 엄지 쪽 뼈 · 새끼 쪽 뼈</td></tr><tr><td><b>회내 · 회외</b></td><td>엎침(손등이 앞) · 뒤침(손바닥이 앞)</td></tr><tr><td><b>내측상과 · 외측상과</b></td><td>위팔뼈 아래 안쪽 · 가쪽 돌출</td></tr><tr><td><b>견갑골</b></td><td>날개뼈, 어깨뼈</td></tr><tr><td><b>전인 · 후인</b></td><td>날개뼈가 앞가쪽으로 · 척추 쪽으로</td></tr><tr><td><b>상방회전</b></td><td>관절와가 위를 향하게 날개뼈가 돎</td></tr></tbody></table></div><p class="an-s">요측·척측·수근·굴근·신근 풀이는 이름을 외우기 위한 참고(교재 밖)예요. 요측수근굴근은 엄지 쪽을 지나며 손목을 굽히는 근육, 척측수근신근은 새끼 쪽을 지나며 손목을 펴는 근육이에요.</p></section><div class="an5-topic"><span class="tl">A</span><span class="tt">손: 뼈, 아치, 접촉</span><span class="tp">교재 174~176쪽</span></div><section class="an-sec" id="h2A1"><div class="an-h"><span class="n">A1</span><h3>손의 뼈</h3><span class="pg">교재 174쪽</span></div><div class="hb-key"><strong>손은 손목뼈(수근골) 8, 손허리뼈(중수골) 5, 손가락뼈(지골) 14개로 이루어져요. 1회차 발과 같은 짜임이에요.</strong></div><figure class="an-fig" style="max-width:532px"><img src="img/an2-hand_palm.jpg" alt="오른손 손바닥 보기(해부학적 자세). 그림 왼쪽이 엄지" loading="lazy" data-zoom><figcaption>오른손 손바닥 보기(해부학적 자세). 그림 왼쪽이 엄지</figcaption></figure><div class="hb-tw"><table><thead><tr><th>1회차와 비교</th><th>발</th><th>손</th></tr></thead><tbody><tr><td>뒤쪽 작은 뼈</td><td>후족부·중족부 7개</td><td>수근골 8개</td></tr><tr><td>가운데 긴 뼈</td><td>중족골 5개</td><td>중수골 5개</td></tr><tr><td>발가락 · 손가락</td><td>지골 14개</td><td>지골 14개</td></tr></tbody></table></div><p class="an-s">엄지는 2마디, 나머지 네 손가락은 3마디라 손가락뼈는 2 + 3×4 = 14개예요. 발의 7개는 1회차 그림의 후족부(거골·종골)와 중족부(주상골·입방골·설상골 3)를 센 것(참고).</p><div class="an-note"><h5>수업 메모</h5><ul><li>중수골: 발의 아치(중족골)에 해당됨</li><li>중수골: 주먹을 쥐었을 때 튀어나오는 곳</li></ul></section><section class="an-sec" id="h2A2"><div class="an-h"><span class="n">A2</span><h3>손의 아치와 접촉 관찰</h3><span class="pg">교재 175~176쪽</span></div><div class="hb-key"><strong>세 아치는 손바닥의 오목한 형태를 이루고 물체·지지면에 맞게 손 모양이 달라지는 데 관여해요. 실습에서는 <mark class="y">접촉을&nbsp;네&nbsp;구역으로 나눠</mark> 살펴요.</strong></div><div class="an-figs"><figure class="an-fig" style="max-width:336px"><img src="img/an2-hand_arch.jpg" alt="오른손 손바닥 보기. 손의 세 아치" loading="lazy" data-zoom><figcaption>오른손 손바닥 보기. 손의 세 아치</figcaption></figure><figure class="an-fig" style="max-width:486px"><img src="img/an2-hand_zone.jpg" alt="오른손 손바닥 보기. 접촉 관찰 네 구역(아치 분류와 다름)" loading="lazy" data-zoom><figcaption>오른손 손바닥 보기. 접촉 관찰 네 구역(아치 분류와 다름)</figcaption></figure></div><div class="an-note"><h5>수업 메모 · 손목이 아프지 않게</h5><ul><li>손바닥으로 바닥을 짚을 때 가로아치 높이의 손가락 뿌리 부분(중수골 머리)이 뜨지 않게 해야 함</li><li>손가락이 안쪽을 향하게 짚지 않기</li></ul></div><p class="an-s">교재 실습: 손바닥을 오목하게 했다 놓기와 두 손바닥을 가볍게 맞대기를 비교하며, 모양과 압력의 느낌을 구분해요.</p><div class="an-note"><h5>수업 실습 순서</h5><ul><li>① 손가락 끝과 가로아치 부분(손가락 뿌리)이 바닥에 닿게 누른 채, 체중을 옮기며 손바닥의 압력 변화를 느끼기</li><li>② 손등을 바닥에 대고 누른 상태에서 팔꿈치를 조금씩 펴기. 팔꿈치를 편 상태로 이어서 잼잼(손을 쥐었다 폈다) 해 보기</li><li>③ 팔꿈치를 굽혔다 폈다 하며 푸시업하기</li><li>④ 손가락으로만 바닥을 누르고 손등을 그대로 위로 세우기. 체중은 위아래로만 옮기고, 엉덩이가 앞으로 밀려나지 않게 하기</li></ul></div></section><div class="an5-topic"><span class="tl">B</span><span class="tt">손목과 전완</span><span class="tp">교재 177~180쪽</span></div><section class="an-sec" id="h2B1"><div class="an-h"><span class="n">B1</span><h3>손목의 네 방향과 전완 돌리기</h3><span class="pg">교재 177~178쪽</span></div><div class="hb-key"><strong>손목은 손바닥 쪽·손등 쪽, 엄지 쪽·새끼 쪽으로 꺾여요. <mark class="y">회내·회외는 꺾기가 아니라 전완을 돌리는 움직임</mark>이에요.</strong></div><div class="an-figs sm"><figure class="an-fig" style="max-width:220px"><img src="img/an2-wflex.jpg" alt="굴곡(굽힘): 손바닥 쪽으로" loading="lazy" data-zoom><figcaption><b>굴곡(굽힘)</b>: 손바닥 쪽으로</figcaption></figure><figure class="an-fig" style="max-width:194px"><img src="img/an2-wext.jpg" alt="신전(폄): 손등 쪽으로" loading="lazy" data-zoom><figcaption><b>신전(폄)</b>: 손등 쪽으로</figcaption></figure><figure class="an-fig" style="max-width:194px"><img src="img/an2-wrad.jpg" alt="요측편위: 엄지 쪽으로 기울임" loading="lazy" data-zoom><figcaption><b>요측편위</b>: 엄지 쪽으로 기울임</figcaption></figure><figure class="an-fig" style="max-width:228px"><img src="img/an2-wuln.jpg" alt="척측편위: 새끼 쪽으로 기울임" loading="lazy" data-zoom><figcaption><b>척측편위</b>: 새끼 쪽으로 기울임</figcaption></figure></div><p class="an-s">왼쪽 두 그림은 엄지 쪽에서 본 모습(그림 오른쪽이 손바닥 쪽), 오른쪽 두 그림은 손바닥 보기(그림 왼쪽이 엄지). 회색 반투명은 움직이기 전.</p><div class="an-figs"><figure class="an-fig" style="max-width:272px"><img src="img/an2-sup.jpg" alt="오른팔 앞보기. 회외(뒤침): 손바닥이 앞, 두 뼈 나란히" loading="lazy" data-zoom><figcaption>오른팔 앞보기. <b>회외(뒤침)</b>: 손바닥이 앞, 두 뼈 나란히</figcaption></figure><figure class="an-fig" style="max-width:230px"><img src="img/an2-pro.jpg" alt="오른팔 앞보기. 회내(엎침): 손등이 앞" loading="lazy" data-zoom><figcaption>오른팔 앞보기. <b>회내(엎침)</b>: 손등이 앞</figcaption></figure></div><div class="an-note"><h5>수업 메모</h5><ul><li>손목이 아래쪽으로 굽혀짐: 굴곡</li><li>손목이 위쪽으로 굽혀짐: 신전 (ex. 다운독)</li><li>요측편위: 엄지손가락 쪽 / 척측편위: 새끼손가락 쪽</li></ul></div><p class="an-s">교재 기준: 굴곡은 손바닥 쪽, 신전은 손등 쪽. 필기의 아래·위는 손바닥이 바닥을 향할 때 기준(참고).</p><div class="an-gray"><h5>교재 기준</h5><p>팔꿈치 90° 실습: 손바닥이 아래면 회내, 위면 회외. 어깨 회전과 손목 꺾임을 섞지 않는다. 손이 지지면에 고정되어 있어도 몸이 위에서 움직이면 손목 각도와 필요한 조절이 달라질 수 있다.</p></div></section><section class="an-sec" id="h2B2"><div class="an-h"><span class="n">B2</span><h3>손목 근육: 대표 근육 두 개</h3><span class="pg">교재 179~180쪽</span></div><div class="hb-key"><strong>팔꿈치 안쪽에서 손목 앞·엄지 쪽을 지나면 굽히고 엄지 쪽으로, 바깥쪽에서 손등·새끼 쪽을 지나면 펴고 새끼 쪽으로 기울여요.</strong></div><div class="an-figs"><figure class="an-fig" style="max-width:233px"><img src="img/an2-wrist_front.jpg" alt="오른쪽 전완 앞보기" loading="lazy" data-zoom><figcaption>오른쪽 전완 앞보기</figcaption></figure><figure class="an-fig" style="max-width:239px"><img src="img/an2-wrist_back.jpg" alt="오른쪽 전완 뒤보기(근육은 아래쪽만 표시)" loading="lazy" data-zoom><figcaption>오른쪽 전완 뒤보기(근육은 아래쪽만 표시)</figcaption></figure></div><div class="hb-tw"><table><thead><tr><th>근육</th><th>어디서 어디로</th><th>하는 일</th></tr></thead><tbody><tr><td><b>요측수근굴근</b></td><td>상완골 <b>내측상과</b>에서 손목 앞을 지나 주로 제2중수골 바닥(손바닥 쪽)으로</td><td>손목 굴곡 · 요측편위</td></tr><tr><td><b>척측수근신근</b></td><td>상완골 <b>외측상과</b>와 척골 뒤모서리에서 손목 뒤를 지나 제5중수골 바닥으로</td><td>손목 신전 · 척측편위</td></tr></tbody></table></div><div class="an-note"><h5>수업 메모</h5><ul><li>상완골 내측상과: 시작 부위 (기시)</li><li>척측수근신근: 신근 = 신전</li></ul></div><div class="an-gray"><h5>교재 기준</h5><p>근육 몸통은 전완에 있고, 길어진 힘줄이 손목을 지나 손허리뼈에 닿는다. 두 근육은 대표 예이며, 두 근육만으로 손목 움직임 전체를 설명하지 않는다. 체중 지지에서는 다른 굴근·신근, 손 내재근과 함께 위치와 힘을 조절할 수 있다.</p></section><div class="an5-topic"><span class="tl">C</span><span class="tt">손 지지 실습과 신경가동술</span><span class="tp">교재 181쪽 + 수업 메모</span></div><section class="an-sec" id="h2C1"><div class="an-h"><span class="n">C1</span><h3>LAB 손 지지 조건 비교하기</h3><span class="pg">교재 181쪽</span></div><div class="hb-key"><strong>벽 밀기·벽 다운독, 고정된 높은 지지대·테이블탑 중 편한 자세를 고르고, <mark class="y">그 안에서 조건 하나만</mark> 바꿔 손·손목 반응을 봐요.</strong></div><div class="an-gray"><h5>교재 기준</h5><ul><li>고른 자세 안에서 손 높이·거리·지지 시간 중 하나만 바꾼다. 자세를 바꾼 비교와 같은 자세 안의 조건 비교를 구별한다.</li><li>벽 다운독은 팔과 몸통을 억지로 일직선에 맞추지 않는다. 테이블탑은 손목과 호흡 반응에 따라 선택한다. 무릎을 잠그거나 팔꿈치 끝범위를 밀지 않는다.</li></ul></div></section><section class="an-sec" id="h2C2"><div class="an-h"><span class="n">C2</span><h3>신경가동술</h3><span class="pg">수업 메모 (교재 밖)</span></div><div class="hb-key"><strong>관절이 움직일 때 신경이 주변 조직 사이에서 미끄러지고 늘어나는 능력을 되찾는 데 도움을 주는 기술이에요. 통증 완화, 부종 줄이기에 도움이 될 수 있어요.</strong></div><div class="hb-tw"><table><thead><tr><th></th><th>정중신경</th><th>요골신경</th><th>척골신경</th></tr></thead><tbody><tr><td>위치</td><td>팔꿈치 안쪽 신경</td><td>외측 팔꿈치</td><td>새끼손가락 쪽</td></tr><tr><td>도움</td><td>특히 골프엘보에 도움이 될 수 있음</td><td>테니스엘보에 도움이 될 수 있음</td><td></td></tr><tr><td>손가락</td><td>손바닥에서 1, 2, 3번 (엄지~중지)</td><td>손등에서 1, 2, 3번</td><td>손가락 4, 5번</td></tr></tbody></table></div><p class="an-s">참고(교재 밖): 정중신경은 팔꿈치 앞 오목한 곳을 지나요. 안쪽 뼈(내측상과) 뒤를 지나는 신경은 척골신경이에요(EFORT Open Reviews 2017).</p><p class="an-s">아래 순서는 수업 메모를 바탕으로 물리치료에서 쓰는 신경 가동 순서(ULNT, 참고: Physiopedia)에 맞춰 알기 쉽게 정리했어요. 핸즈온은 모두 천장을 보고 누워서 시작해요.</p><div class="an-note"><h5>정중신경</h5><p><b>셀프</b></p><ul><li>양 손바닥을 모아 합장한다.</li><li>어깨는 귀에서 멀리 끌어내리고, 양 어깨 높이는 수평으로 유지한다.</li><li>손바닥끼리 힘을 주어 밀면서 좌우로 천천히 움직인다.</li></ul><p><b>핸즈온</b></p><ul><li>강사가 어깨를 아래로 눌러, 어깨가 귀 쪽으로 들리지 않게 고정한다.</li><li>팔을 옆으로 어깨 높이로 벌리고, 손바닥이 천장을 향한 채 손목과 손가락을 손등 쪽으로 젖힌다. 팔꿈치는 천천히 편다. 수련생에게는 "손바닥으로 밀어내듯"이라고 설명한다.</li><li>괜찮으면 강사가 팔의 높이를 내려 보고, 그래도 괜찮으면 젖혀진 손바닥을 강사의 손바닥으로 밀어 준다.</li><li>코가 천장을 향한 그대로, 고개만 뻗은 팔의 반대쪽으로 기울인다. 이때 당김이 가장 커진다.</li></ul></div><div class="an-note"><h5>요골신경</h5><p><b>셀프</b></p><ul><li>엄지를 손바닥 안으로 넣고 주먹을 가볍게 쥔다.</li><li>어깨를 내린 채, 낚싯대를 던지듯 팔을 몸 옆으로 툭 내려 팔꿈치를 편다.</li><li>그 상태에서 팔(전완)을 돌려 본다.</li></ul><p><b>핸즈온</b></p><ul><li>엄지를 접어 주먹을 쥐게 한다.</li><li>강사가 낚싯대를 내리듯 손을 아래로 눌러 손목을 굽혀 준다. 팔꿈치가 과하게 돌아가지 않게 주의한다.</li><li>같은 쪽에 선 강사가 자신의 팔꿈치를 상대 어깨 쪽에 댄다. 팔꿈치로 누르지 말고, 어깨를 살짝 열어 주는 느낌으로 아래로 내려 준다.</li></ul></div><p class="an-s">표준 순서 참고: 어깨 내리기, 팔꿈치 펴기, 팔을 안쪽으로 돌리기(손등이 앞), 손목을 굽혀 새끼 쪽으로 꺾기, 엄지 접기</p><div class="an-note"><h5>척골신경</h5><p><b>셀프</b></p><ul><li>"배트맨" 얼굴 자세: 엄지와 검지로 동그라미(OK 모양)를 만든다.</li><li>손을 뒤집어 동그라미를 가면처럼 눈에 대고, 나머지 손가락은 볼과 턱 쪽으로 둔다.</li><li>팔꿈치는 옆으로 들고, 손목은 손등 쪽으로 젖혀진 상태다.</li></ul><p><b>핸즈온</b></p><ul><li>피자 쟁반을 들듯 손바닥이 천장을 향하게 손목과 손가락을 젖히고, 팔꿈치를 굽혀 손바닥을 목·귀 쪽으로 가져간다.</li><li>팔꿈치는 굽힌 채로, 강사가 팔을 옆으로 당기면서 4, 5번 손가락을 젖혀진 방향 그대로 감싸 쥐듯 밀어 준다.</li></ul></div></section><div class="an5-topic"><span class="tl">D</span><span class="tt">견갑골: 표식과 움직임</span><span class="tp">교재 182~184쪽</span></div><section class="an-sec" id="h2D1"><div class="an-h"><span class="n">D1</span><h3>견갑골의 표식</h3><span class="pg">교재 182쪽</span></div><div class="hb-key"><strong>견갑골(어깨뼈)은 흉곽 뒤의 납작한 뼈로, 근육층을 사이에 두고 흉곽을 따라 움직여요. 쇄골과 주변 근육이 함께 팔과 몸통의 관계를 조절해요.</strong></div><figure class="an-fig" style="max-width:573px"><img src="img/an2-b_back.jpg" alt="오른쪽 견갑골 뒤보기. 내측연은 척주 쪽, 관절와는 가쪽" loading="lazy" data-zoom><figcaption>오른쪽 견갑골 뒤보기. 내측연은 척주 쪽, 관절와는 가쪽</figcaption></figure><div class="an-note"><h5>수업 메모</h5><ul><li>견봉: 쇄골과 이어짐</li><li>관절와: 소켓 형태 (움푹 파인 부분)</li></ul><p><b>견갑골 운동</b></p><ul><li>① 네발기기 자세에서 중립을 잘 잡기. 꼬리뼈를 천장 쪽으로 살짝 들어 올려 허리에 자연스러운 곡선 만들기 (살짝 오리궁둥이)</li><li>② 가슴을 바닥 쪽으로 내려 날개뼈를 모았다가, 바닥을 밀어 날개뼈를 벌리며 올라오기 (복부 코어에 힘)</li><li>③ 무릎을 띄운 상태에서 같은 동작 반복하기</li><li>요가블록을 양쪽 전완 사이에 끼우고, 무릎을 띄운 네발기기 자세로 해도 좋음</li></ul></div><p class="an-s">견갑극 위아래의 넓은 오목이 극상와·극하와예요. 네발기기에서 바닥을 밀어 날개뼈가 벌어지는 것이 전인, 가슴이 내려가며 모이는 것이 후인이에요(D2, 참고).</p></section><section class="an-sec" id="h2D2"><div class="an-h"><span class="n">D2</span><h3>견갑골의 움직임: 이동과 회전</h3><span class="pg">교재 183~184쪽</span></div><div class="hb-key"><strong>견갑골은 오르내리고(거상·하강), 흉곽을 따라 앞뒤로 가고(전인·후인), <mark class="y">관절와가 위·아래를 향하게 돌아가요</mark>(상방·하방회전).</strong></div><div class="an-figs sm"><figure class="an-fig" style="max-width:324px"><img src="img/an2-d_elev.jpg" alt="거상: 위로 (반대: 하강)" loading="lazy" data-zoom><figcaption><b>거상</b>: 위로 (반대: 하강)</figcaption></figure><figure class="an-fig" style="max-width:330px"><img src="img/an2-d_prot.jpg" alt="전인(내밈): 흉곽을 따라 앞가쪽으로 (반대: 후인)" loading="lazy" data-zoom><figcaption><b>전인(내밈)</b>: 흉곽을 따라 앞가쪽으로 (반대: 후인)</figcaption></figure><figure class="an-fig" style="max-width:330px"><img src="img/an2-d_uprot.jpg" alt="상방회전: 관절와가 위를 향함 (반대: 하방회전)" loading="lazy" data-zoom><figcaption><b>상방회전</b>: 관절와가 위를 향함 (반대: 하방회전)</figcaption></figure></div><p class="an-s">세 그림 모두 오른쪽 견갑골 뒤보기. 회색 반투명은 움직이기 전.</p><div class="an-gray"><h5>교재 기준</h5><ul><li>전인은 내측연이 척주에서 멀어지는 경향, 후인은 가까워지는 경향이 있다. 흉곽의 곡면을 따라 움직이며 단순한 수평 이동과 다르다.</li><li>상방회전은 하각이 가쪽으로 이동하는 성분을 가지며, 어깨띠 전체의 거상이나 견갑골 외회전과 같은 말이 아니다.</li></ul></div></section><div class="an5-topic"><span class="tl">E</span><span class="tt">견갑골을 움직이는 근육</span><span class="tp">교재 185~188쪽</span></div><section class="an-sec" id="h2E1"><div class="an-h"><span class="n">E1</span><h3>전거근: 몸 옆에서 견갑골 갈비면으로</h3><span class="pg">교재 185쪽</span></div><div class="hb-key"><strong>전거근은 흉곽 가쪽을 덮고 견갑골과 흉곽 사이로 이어져 <mark class="y">전인과 흉곽 위 지지</mark>를 맡고, 상방회전에 기여해요.</strong></div><figure class="an-fig" style="max-width:403px"><img src="img/an2-h_lat.jpg" alt="오른쪽 옆앞에서 보기(그림 오른쪽이 앞). 청록은 견갑하근" loading="lazy" data-zoom><figcaption>오른쪽 옆앞에서 보기(그림 오른쪽이 앞). 청록은 견갑하근</figcaption></figure><div class="hb-tw"><table><tbody><tr><td><b>기시</b></td><td>제1~8 또는 9갈비뼈의 바깥쪽 면</td></tr><tr><td><b>정지</b></td><td>견갑골 내측연의 늑골면(갈비면). 위각부터 아래각까지 붙으며, 등에서 보이는 뒷면 한가운데에 붙는 것이 아님</td></tr><tr><td><b>기능</b></td><td>전인 · 흉곽 위 지지와 조절 · 상방회전 기여</td></tr></tbody></table></div><div class="an-note"><h5>수업 메모</h5><ul><li>전거근은 반드시 힘을 길러 주기</li><li>기시(갈비뼈)에서 정지(견갑골 내측연) 순서로 기억하기</li></ul></div><p class="an-s">교재 185쪽: 특히 아래쪽 섬유가 아래각 부근에 전달하는 힘이 회전 협력에 중요해요.</p></section><section class="an-sec" id="h2E2"><div class="an-h"><span class="n">E2</span><h3>승모근 세 부분</h3><span class="pg">교재 186~187쪽</span></div><div class="hb-key"><strong>승모근(등세모근)은 목 뒤와 등 위쪽의 넓은 표층 근육이에요. 상부·중부·하부는 한 근육의 <mark class="y">섬유 방향</mark>을 나눈 것이에요.</strong></div><figure class="an-fig" style="max-width:380px"><img src="img/an2-l_trap.jpg" alt="승모근 뒤보기(중부·하부 경계는 대략)" loading="lazy" data-zoom><figcaption>승모근 뒤보기(중부·하부 경계는 대략)</figcaption></figure><div class="an-note"><h5>수업 메모</h5><ul><li>승모근은 척추에서부터 (양쪽을 합치면) 마름모꼴로 넓게 퍼져 있음</li><li>상부 정지(쇄골 가쪽 1/3): 어깨를 으쓱하면 확인할 수 있음</li><li>하부 승모근은 견갑골을 안정시키면서 하강·후인 방향으로 협력함</li><li>상방회전에서 하부 승모근은 같은 방향으로 미는 게 아니라, 오히려 견갑골을 아래·안쪽으로 잡아당기며 협력함</li><li>승모근별로 정지 부분 잘 확인</li></ul></div><div class="an-gray"><h5>교재 기준</h5><ul><li>상부는 목 뒤·머리 아래(외후두융기·상항선 안쪽·항인대), 중부는 아래 경추·위 흉추, 하부는 중간·아래 흉추의 가시돌기 부근에서 시작한다.</li><li>상부는 팔 올림에서 자연스럽게 참여할 수 있으므로 어깨를 무조건 낮추도록 안내하지 않는다.</li></ul></section><section class="an-sec" id="h2E3"><div class="an-h"><span class="n">E3</span><h3>서로 다른 당김이 상방회전에 협력한다</h3><span class="pg">교재 188쪽</span></div><div class="hb-key"><strong>서로 다른 지점에서 다른 방향으로 당기는 힘이 함께 견갑골의 상방회전에 협력할 수 있어요. 이 협력을 <mark class="y">힘의 짝(force couple)</mark>이라고 해요.</strong></div><figure class="an-fig" style="max-width:437px"><img src="img/an2-m_fc.jpg" alt="오른쪽 견갑골 뒤보기. 회색 반투명은 기준 위치, 베이지는 상방회전한 위치. 화살표는 당기는 방향" loading="lazy" data-zoom><figcaption>오른쪽 견갑골 뒤보기. 회색 반투명은 기준 위치, 베이지는 상방회전한 위치. 화살표는 당기는 방향</figcaption></figure><div class="an-note"><h5>수업 메모</h5><ul><li>협력이 같은 방향이라는 뜻은 아니다.</li></ul></div><div class="an-gray"><h5>교재 기준</h5><ul><li>힘의 짝은 힘의 크기가 항상 같거나 회전축이 고정되어 있다는 뜻은 아니다.</li><li>상방회전에서는 먼저 전거근·상부승모근·하부승모근의 협력을 확인한다. 중부승모근은 후인과 위치 조절로 구별한다.</li><li>하부 섬유는 아래 등에서 위·가쪽으로 올라가 정지에 닿지만, 견갑골에 전달되는 당김은 안쪽·아래쪽 성분을 가진다.</li></ul></section><section class="an-sec" id="h299"><div class="an-h"><span class="n">끝</span><h3>전체 흐름 한눈에 보기</h3><span class="pg">1~5회차 연결</span></div><div class="an-flow an5-flow"><div class="an-step"><span class="k">1</span><p><b>1회차 · 발, 발목, 무릎</b>: 바닥에서 몸을 받치는 아래쪽 기초</p></div><div class="an-step"><span class="k">2</span><p><b>2회차 · 손, 손목, 견갑골</b>: 손으로 바닥을 짚을 때 힘이 손에서 날개뼈까지</p></div><div class="an-step"><span class="k">3</span><p><b>3회차 · 골반, 고관절</b>: 다리와 몸통을 잇는 연결</p></div><div class="an-step"><span class="k">4</span><p><b>4회차 · 척추, 코어, 호흡</b>: 몸의 가운데 축</p></div><div class="an-step"><span class="k">5</span><p><b>5회차 · 어깨, 팔꿈치, 목</b>: 팔과 몸통을 잇고, 그 위에서 머리를 받침</p></div></div><div class="hb-key"><h5>쉽게 말하면</h5><p>1회차에 발에서 무릎으로 올라갔듯, 2회차는 손에서 손목, 견갑골로 올라가요. 손을 바닥에 짚는 자세(다운독, 테이블탑, 푸시업)에서는 손의 아치와 접촉, 손목의 꺾임, 견갑골의 지지가 함께 일해요.</p></div><h4 class="an5-th">무엇을 움직이는 근육인가</h4><div class="hb-tw"><table><thead><tr><th>움직임</th><th>근육</th><th>기억할 점</th></tr></thead><tbody><tr><td>손목 굴곡 · 요측편위</td><td>요측수근굴근</td><td>내측상과에서 손목 앞·엄지 쪽</td></tr><tr><td>손목 신전 · 척측편위</td><td>척측수근신근</td><td>외측상과에서 손목 뒤·새끼 쪽</td></tr><tr><td>전인</td><td>전거근</td><td>갈비뼈에서 내측연 갈비면으로</td></tr><tr><td>거상</td><td>상부승모근</td><td>쇄골 가쪽 1/3</td></tr><tr><td>후인</td><td>중부승모근</td><td>견봉 · 견갑극</td></tr><tr><td>하강 · 후인</td><td>하부승모근</td><td>견갑극 안쪽 끝</td></tr><tr><td>상방회전</td><td>전거근 · 상부승모근 · 하부승모근</td><td>서로 다른 방향의 당김(힘의 짝)</td></tr></tbody></table></div><p class="an-s">출처: 교재: 숨쉬는고래 요가 TTC 12기 174~188쪽. 신경가동술은 수업 메모(교재 밖), 순서 참고: Physiopedia, Upper Limb Tension Tests (ULTTs). 정중신경 위치 참고: Barco & Antuña (2017), Medial elbow pain, EFORT Open Reviews. 3D 그림: BodyParts3D, © DBCLS, CC BY 4.0(색·시점·한글 라벨 편집, 아치선·접촉 구역 표시는 덧그림).</p></section>
   </div>
 </section>
+<section class="hb-view fr" id="v-friends" data-view-id="friends" hidden>
+  <div class="hb-vhead">
+    <span class="ey">12기 동기 · 수료 전에 서로 알아 가기</span>
+    <h2>동기 소개</h2>
+    <p>수료 전에 서로 조금 더 알고 헤어지면 좋겠어요. 시간 날 때 편하게 적어 주세요. 올린 뒤에도 언제든 고칠 수 있어요.</p>
+  </div>
+  <div class="fr-bar">
+    <button type="button" class="fr-btn pri" id="fr-write">내 소개 쓰기</button>
+    <span class="fr-count" id="fr-count" aria-live="polite"></span>
+    <div class="fr-sort" role="group" aria-label="정렬">
+      <button type="button" data-sort="new" aria-pressed="true">올린 순</button>
+      <button type="button" data-sort="age" aria-pressed="false">나이 순</button>
+    </div>
+  </div>
+  <div class="fr-msg" id="fr-msg" hidden></div>
+  <ul class="fr-list" id="fr-list"></ul>
+  <p class="fr-foot">적은 내용과 연락처는 사이트 비밀번호를 아는 12기 동기가 볼 수 있고, 고래 선생님들께 보여 드릴 수도 있어요.</p>
+</section>
     <nav class="pager" id="pager" aria-label="이전·다음 자료"></nav>
   </main>
 
@@ -5823,8 +5939,8 @@ function hbAnimLoader(stageId,tabsSel,anims){
   });
 
   /* 보기 전환 */
-  var ORDER=['d1011','anatomy0','anatomy1','d1024','cue','centering','handson','anim','anatomy','d1031','d1101','d1101hn','d1101h','d1101p','cue2','d1107','d1108','d1114','anatomy3','d1122','d1122a','d1122q','d1122d','anatomy4','d1129','d1129a','d1129s','anatomy5','d1206a','d1213a','d1213'];
-  var LABEL={d1213a:'12월 13일 해부학 실습 정리',d1213:'12월 13일 티칭 수업 정리',d1206a:'12월 6일 아사나 수업 정리',d1129:'11월 29일 수업 정리',d1129a:'11월 29일 아사나 수업 정리',d1129s:'시퀀싱 과제 참고 (Lv.0 → Lv.1)',d1011:'10월 11일 아사나 단어장',d1024:'10월 24일 수업 정리',d1122:'11월 22일 수업 정리',d1122a:'11월 22일 아사나 수업 정리',d1122q:'시퀀싱 과제 도우미',d1122s:'11월 22일 산스크리트어 암기',d1122d:'동작·뜻 사전',d1114:'11월 14일 수업 정리',d1107:'11월 7일 수업 정리',d1108:'11월 8일 수업 정리',d1031:'10월 31일 수업 정리',d1101:'11월 1일 수업 정리',d1101hn:'11월 1일 핸즈온 정리',d1101h:'핸즈온 애니메이션',d1101p:'프라나야마',cue2:'전사 2 묶음 큐잉',cue:'런지 묶음 큐잉',centering:'일반 센터링',handson:'핸즈온 정리',anim:'핸즈온 애니메이션',anatomy0:'해부학 전체 흐름(입문)',anatomy1:'해부학 1회차',anatomy:'해부학 2회차',anatomy3:'해부학 3회차',anatomy4:'해부학 4회차',anatomy5:'해부학 5회차'};
+  var ORDER=['d1011','anatomy0','anatomy1','d1024','cue','centering','handson','anim','anatomy','d1031','d1101','d1101hn','d1101h','d1101p','cue2','d1107','d1108','d1114','anatomy3','d1122','d1122a','d1122q','d1122d','anatomy4','d1129','d1129a','d1129s','anatomy5','d1206a','d1213a','d1213','friends'];
+  var LABEL={friends:'12기 동기 소개',d1213a:'12월 13일 해부학 실습 정리',d1213:'12월 13일 티칭 수업 정리',d1206a:'12월 6일 아사나 수업 정리',d1129:'11월 29일 수업 정리',d1129a:'11월 29일 아사나 수업 정리',d1129s:'시퀀싱 과제 참고 (Lv.0 → Lv.1)',d1011:'10월 11일 아사나 단어장',d1024:'10월 24일 수업 정리',d1122:'11월 22일 수업 정리',d1122a:'11월 22일 아사나 수업 정리',d1122q:'시퀀싱 과제 도우미',d1122s:'11월 22일 산스크리트어 암기',d1122d:'동작·뜻 사전',d1114:'11월 14일 수업 정리',d1107:'11월 7일 수업 정리',d1108:'11월 8일 수업 정리',d1031:'10월 31일 수업 정리',d1101:'11월 1일 수업 정리',d1101hn:'11월 1일 핸즈온 정리',d1101h:'핸즈온 애니메이션',d1101p:'프라나야마',cue2:'전사 2 묶음 큐잉',cue:'런지 묶음 큐잉',centering:'일반 센터링',handson:'핸즈온 정리',anim:'핸즈온 애니메이션',anatomy0:'해부학 전체 흐름(입문)',anatomy1:'해부학 1회차',anatomy:'해부학 2회차',anatomy3:'해부학 3회차',anatomy4:'해부학 4회차',anatomy5:'해부학 5회차'};
   var views={};[].forEach.call(document.querySelectorAll('.hb-view'),function(v){views[v.getAttribute('data-view-id')]=v;});
   var navBtns=[].slice.call(document.querySelectorAll('.side button[data-view]'));
   var side=document.getElementById('side'),scrim=document.getElementById('scrim'),menu=document.getElementById('menu');
@@ -5865,7 +5981,7 @@ function hbAnimLoader(stageId,tabsSel,anims){
   var ticking=false;window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;spy();});},{passive:true});
 
   function buildPager(id){
-    var i=ORDER.indexOf(id),p=ORDER[i-1],n=ORDER[i+1];pager.innerHTML='';
+    var i=ORDER.indexOf(id),p=ORDER[i-1],n=ORDER[i+1];pager.innerHTML='';if(id==='friends')return;
     if(p){var b=document.createElement('button');b.type='button';b.className='pv';b.setAttribute('data-goto',p);b.innerHTML='<small>이전</small><span></span>';b.querySelector('span').textContent=LABEL[p];pager.appendChild(b);}
     if(n){var c=document.createElement('button');c.type='button';c.className='nx';c.setAttribute('data-goto',n);c.innerHTML='<small>다음</small><span></span>';c.querySelector('span').textContent=LABEL[n];pager.appendChild(c);}
   }
@@ -5957,7 +6073,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
   var side=document.getElementById('side'),q=document.getElementById('find-q'),res=document.getElementById('find-res'),x=document.getElementById('find-x');
   if(!q)return;
   var SKIP={SCRIPT:1,STYLE:1,TEMPLATE:1,NOSCRIPT:1,svg:1,SVG:1,BUTTON:0};
-  var views=[].slice.call(document.querySelectorAll('.hb-view'));
+  var views=[].slice.call(document.querySelectorAll('.hb-view:not(.fr)'));
   function label(id){var b=side.querySelector('button[data-view="'+id+'"]');if(!b)return id;var g=b.closest('.grp'),h=g&&g.querySelector('.grp-h');var d=h?h.childNodes[0].textContent.trim():'';return (d?d+' · ':'')+b.textContent.trim();}
   function texts(root){var out=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){for(var e=n.parentNode;e&&e!==root;e=e.parentNode){if(SKIP[e.nodeName]||e.nodeName==='NAV'||e.classList&&(e.classList.contains('hb-pager')||e.classList.contains('otp')||/(^|[ -])toc/.test(e.className)||(e.hidden&&!e.classList.contains('dc-card')&&!e.classList.contains('dc-sh'))))return NodeFilter.FILTER_REJECT;}return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});var n;while((n=w.nextNode()))out.push(n);return out;}
   function norm(t){return t.replace(/\s+/g,'').toLowerCase();}
@@ -6190,14 +6306,14 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
   function vname(v){var h=v.querySelector('.hb-vhead h2,h2'),nb=document.querySelector('.side button[data-view="'+v.getAttribute('data-view-id')+'"]');
     return ((h?h.textContent:'')||(nb?nb.textContent:'')).trim();}
   function viewInfo(){var v=curView();if(!v)return {id:'',name:'',text:''};
-    return {id:v.getAttribute('data-view-id')||'',name:vname(v),text:txt(v)};}
+    return {id:v.getAttribute('data-view-id')||'',name:vname(v),text:v.classList.contains('fr')?'':txt(v)};}
   /* 사이트 전체에서 질문과 관련 있는 부분 찾기 */
   var IDX=null;
   function grams(t){var g={},w=(t||'').toLowerCase().match(/[가-힣]+|[a-z0-9]+/g)||[];
     w.forEach(function(x){if(/^[a-z0-9]+$/.test(x)){if(x.length>1)g[x]=1;return;}
       if(x.length===1)return;for(var i=0;i<x.length-1;i++)g[x.substr(i,2)]=1;});return g;}
   function index(){if(IDX)return IDX;var ch=[],df={};
-    [].forEach.call(document.querySelectorAll('.hb-view[data-view-id]'),function(v,vo){
+    [].forEach.call(document.querySelectorAll('.hb-view[data-view-id]:not(.fr)'),function(v,vo){
       var id=v.getAttribute('data-view-id'),ey=v.querySelector('.hb-vhead .ey'),nm=vname(v);
       var head=(ey?ey.textContent.trim()+' · ':'')+nm,lines=txt(v).split('\n'),buf='',k=0;
       function push(){if(!buf.trim())return;var g=grams(head+'\n'+buf);ch.push({id:id,vo:vo,k:k++,head:head,t:buf.trim(),g:g});for(var x in g)df[x]=(df[x]||0)+1;buf='';}
@@ -6308,5 +6424,245 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
 })();
 </script>
 
+<script>
+/* ===== 동기 소개 ===== */
+(function(){
+  var FR_URL='https://script.google.com/macros/s/AKfycbyN9kT_8rNLGuSyeNNnKKJiHmpISYi783_TVImSrRsXQkbX7TYw6HVOW_-BHQb4DIkCUg/exec';/* 구글 Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec) */
+  var view=document.getElementById('v-friends');if(!view)return;
+  var listEl=document.getElementById('fr-list'),countEl=document.getElementById('fr-count'),msgEl=document.getElementById('fr-msg'),writeBtn=document.getElementById('fr-write');
+  var TOTAL=13,items=[],loaded=false,loading=false,sort='new';
+  var NOW_Y=new Date().getFullYear();
+  function pw(){try{return localStorage.getItem('hb-ai-pw')||'';}catch(e){return '';}}
+  function mine(){try{return JSON.parse(localStorage.getItem('hb-fr-mine')||'{}')||{};}catch(e){return {};}}
+  function setMine(id,key){var m=mine();if(key)m[id]=key;else delete m[id];try{localStorage.setItem('hb-fr-mine',JSON.stringify(m));}catch(e){}}
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+  function yy(b){return b?String(b).slice(2)+'년생':'';}
+  function call(o){
+    o.pw=pw();
+    var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},40000);
+    return fetch(FR_URL,{method:'POST',body:JSON.stringify(o),signal:ctl?ctl.signal:undefined,redirect:'follow'}).then(function(r){return r.json();}).then(function(j){clearTimeout(t);if(j&&j.error){var e=new Error(j.error);e.code=j.code;throw e;}return j;},function(e){clearTimeout(t);throw new Error(e&&e.name==='AbortError'?'응답이 늦어요. 잠시 후 다시 해 주세요.':'연결이 안 돼요. 인터넷을 확인하고 다시 해 주세요.');});
+  }
+  function say(t){msgEl.hidden=!t;msgEl.textContent=t||'';}
+
+  /* ---- 목록 ---- */
+  function photoEl(it,cls){
+    if(it.thumb&&/^data:image\/(jpeg|png|webp);base64,/.test(it.thumb)){var i=el('img','fr-ph'+(cls?' '+cls:''));i.src=it.thumb;i.alt='';return i;}
+    var d=el('span','fr-ph no'+(cls?' '+cls:''),(it.data.name||'?').trim().charAt(0));d.setAttribute('aria-hidden','true');return d;
+  }
+  function sorted(){
+    var a=items.slice();
+    if(sort==='age')a.sort(function(x,y){return (+x.data.birth||9999)-(+y.data.birth||9999)||String(x.created).localeCompare(String(y.created));});
+    else a.sort(function(x,y){return String(x.created).localeCompare(String(y.created));});
+    return a;
+  }
+  function render(){
+    listEl.innerHTML='';
+    var m=mine(),mineIds=items.filter(function(it){return m[it.id];});
+    writeBtn.textContent=mineIds.length?'내 소개 고치기':'내 소개 쓰기';
+    countEl.textContent=loaded?('12기 '+TOTAL+'명 중 '+items.length+'명이 올렸어요'):'';
+    if(loaded&&!items.length){listEl.appendChild(el('li','fr-empty','아직 올린 소개가 없어요. 첫 번째로 적어 주세요.'));return;}
+    sorted().forEach(function(it){
+      var li=el('li'),b=el('button','fr-card');b.type='button';
+      b.appendChild(photoEl(it));
+      var tx=el('span','fr-tx'),nm=el('span','fr-nm',it.data.name);
+      if(it.data.birth)nm.appendChild(el('small',null,yy(it.data.birth)));
+      if(m[it.id])nm.appendChild(el('span','fr-mine','내 소개'));
+      tx.appendChild(nm);
+      tx.appendChild(el('span','fr-sub',[it.data.job,it.data.region].filter(Boolean).join(' · ')));
+      tx.appendChild(el('span','fr-in',it.data.intro));
+      b.appendChild(tx);b.addEventListener('click',function(){openDetail(it.id);});
+      li.appendChild(b);listEl.appendChild(li);
+    });
+  }
+  function load(force){
+    if(!FR_URL){say('아직 준비 중이에요. 곧 열릴 거예요.');writeBtn.disabled=true;return;}
+    if(loading||(loaded&&!force))return;
+    loading=true;if(!loaded)say('불러오는 중이에요…');
+    if(!pw()){loading=false;askSitePw('');return;}
+    call({action:'list'}).then(function(j){items=j.items||[];loaded=true;say('');render();},function(e){if(e.code===401)askSitePw('비밀번호가 맞지 않아요.');else say(e.message);}).then(function(){loading=false;});
+  }
+  function askSitePw(err){
+    say('');msgEl.hidden=false;
+    var f=el('form','fr-pw');f.appendChild(el('span',null,'처음 한 번만 사이트 비밀번호를 넣어 주세요.'));
+    var r=el('div','fr-pw-row'),i=el('input');i.type='password';i.autocapitalize='none';i.setAttribute('aria-label','사이트 비밀번호');r.appendChild(i);
+    var b=el('button','fr-btn pri','확인');b.type='submit';r.appendChild(b);f.appendChild(r);
+    if(err)f.appendChild(el('span','fr-err',err));
+    f.addEventListener('submit',function(e){e.preventDefault();var v=(i.value||'').trim().toLowerCase();if(!v)return;try{localStorage.setItem('hb-ai-pw',v);}catch(x){}load(true);});
+    msgEl.appendChild(f);
+  }
+  [].forEach.call(view.querySelectorAll('.fr-sort button'),function(b){b.addEventListener('click',function(){sort=b.getAttribute('data-sort');[].forEach.call(view.querySelectorAll('.fr-sort button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});});
+
+  /* ---- 창 ---- */
+  var X='<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+  function dialog(title){
+    var d=el('dialog','fr-dlg'),h=el('div','fr-dh'),x=el('button','fr-x');
+    h.appendChild(el('b',null,title));x.type='button';x.setAttribute('aria-label','닫기');x.innerHTML=X;h.appendChild(x);
+    var body=el('div','fr-db'),foot=el('div','fr-df');d.appendChild(h);d.appendChild(body);d.appendChild(foot);
+    x.addEventListener('click',function(){d.close();});
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+    d.addEventListener('close',function(){d.remove();document.documentElement.style.overflow='';});
+    document.body.appendChild(d);document.documentElement.style.overflow='hidden';
+    return {d:d,body:body,foot:foot,open:function(){d.showModal();body.scrollTop=0;}};
+  }
+  var QA=[['why','요가를 시작한 계기'],['likePose','좋아하는 아사나'],['hardPose','어려운 아사나'],['moment','TTC에서 기억에 남는 순간'],['wantClass','앞으로 하고 싶은 수업'],['toFriends','동기들에게 한마디']];
+
+  function openDetail(id){
+    var it=items.filter(function(x){return x.id===id;})[0];if(!it)return;var D=it.data;
+    var w=dialog('동기 소개');
+    var top=el('div','fr-top'),ph=photoEl(it);top.appendChild(ph);
+    var t=el('div'),h=el('h3',null,D.name);if(D.birth)h.appendChild(el('small',null,D.birth+'년생'));t.appendChild(h);
+    t.appendChild(el('p',null,[D.job,D.region].filter(Boolean).join(' · ')));top.appendChild(t);w.body.appendChild(top);
+    if(it.hasPhoto){
+      ph.setAttribute('role','button');ph.setAttribute('tabindex','0');ph.setAttribute('aria-label','사진 크게 보기');
+      var big=null,showBig=function(){
+        if(big){big.hidden=!big.hidden;return;}
+        big=el('img','fr-big');big.alt=D.name+' 사진';big.src=it.thumb;top.after(big);
+        call({action:'photo',id:it.id}).then(function(j){if(j.photo&&/^data:image\//.test(j.photo))big.src=j.photo;}).catch(function(){});
+      };
+      ph.addEventListener('click',showBig);ph.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showBig();}});
+    }
+    if(D.intro)w.body.appendChild(el('p','fr-one',D.intro));
+    if(D.phone||D.insta){
+      var ct=el('div','fr-ct');
+      if(D.phone){var r=el('div');r.appendChild(el('span','k','전화번호'));var a=el('a',null,D.phone);a.href='tel:'+D.phone.replace(/[^0-9+]/g,'');r.appendChild(a);
+        var cp=el('button','cp','복사');cp.type='button';cp.addEventListener('click',function(){(navigator.clipboard?navigator.clipboard.writeText(D.phone):Promise.reject()).then(function(){cp.textContent='복사됨';},function(){cp.textContent='길게 눌러 복사';});});r.appendChild(cp);ct.appendChild(r);}
+      if(D.insta){var r2=el('div');r2.appendChild(el('span','k','인스타'));var a2=el('a',null,'@'+D.insta);a2.href='https://www.instagram.com/'+encodeURIComponent(D.insta)+'/';a2.target='_blank';a2.rel='noopener';r2.appendChild(a2);ct.appendChild(r2);}
+      w.body.appendChild(ct);
+    }
+    var dl=el('dl','fr-qa'),any=false;
+    QA.forEach(function(q){if(D[q[0]]){any=true;var g=el('div');g.appendChild(el('dt',null,q[1]));g.appendChild(el('dd',null,D[q[0]]));dl.appendChild(g);}});
+    if(any)w.body.appendChild(dl);
+    var key=mine()[it.id],eb=el('button','fr-btn'+(key?' pri':''),key?'내 소개 고치기':'내 소개라면 고치기');eb.type='button';
+    eb.addEventListener('click',function(){w.d.close();key?openForm(it,key):askPin(it);});
+    w.foot.appendChild(eb);
+    w.open();
+  }
+
+  function askPin(it){
+    var w=dialog('내 소개 고치기');
+    var f=el('form','fr-form');f.noValidate=true;
+    f.appendChild(el('p','fr-note','"'+it.data.name+'" 소개를 올릴 때 정한 수정 번호 4자리를 넣어 주세요.'));
+    var lab=el('label','fr-f');lab.appendChild(el('span',null,'수정 번호'));var inp=el('input');inp.type='password';inp.inputMode='numeric';inp.maxLength=4;inp.autocomplete='off';inp.pattern='[0-9]*';lab.appendChild(inp);f.appendChild(lab);
+    var er=el('p','fr-err');er.setAttribute('aria-live','polite');f.appendChild(er);w.body.appendChild(f);
+    var ok=el('button','fr-btn pri','확인');ok.type='button';w.foot.appendChild(ok);
+    function go(e){if(e)e.preventDefault();var v=inp.value.trim();if(!/^\d{4}$/.test(v)){er.textContent='숫자 4자리를 넣어 주세요.';return;}
+      ok.disabled=true;er.textContent='';
+      call({action:'verify',id:it.id,pin:v}).then(function(j){setMine(it.id,j.key);render();w.d.close();openForm(it,j.key);},function(e){er.textContent=e.message;ok.disabled=false;});}
+    ok.addEventListener('click',go);f.addEventListener('submit',go);
+    w.open();setTimeout(function(){inp.focus();},50);
+  }
+
+  /* ---- 쓰기·고치기 ---- */
+  function field(parent,o){
+    var lab=el('label','fr-f'),s=el('span',null,o.label);if(o.req){var i=el('i','','*');i.setAttribute('aria-hidden','true');s.appendChild(i);}lab.appendChild(s);
+    var inp;
+    if(o.type==='year'){inp=el('select');var op=el('option',null,'선택해 주세요');op.value='';inp.appendChild(op);for(var y=NOW_Y-15;y>=1945;y--){var p=el('option',null,y+'년');p.value=String(y);inp.appendChild(p);}}
+    else if(o.type==='area'){inp=el('textarea');inp.rows=o.rows||3;}
+    else{inp=el('input');inp.type=o.type||'text';}
+    inp.name=o.name;if(o.max)inp.maxLength=o.max;if(o.ph)inp.placeholder=o.ph;if(o.req)inp.required=true;if(o.mode)inp.inputMode=o.mode;if(o.auto)inp.autocomplete=o.auto;
+    if(o.value)inp.value=o.value;
+    if(o.prefix){var w=el('div','fr-at');w.appendChild(el('b',null,o.prefix));w.appendChild(inp);lab.appendChild(w);}else lab.appendChild(inp);
+    if(o.help)lab.appendChild(el('small',null,o.help));
+    parent.appendChild(lab);return inp;
+  }
+  function group(form,title,note){var fs=el('fieldset'),lg=el('legend',null,title);if(note)lg.appendChild(el('small',null,note));fs.appendChild(lg);form.appendChild(fs);return fs;}
+
+  function resize(file,max,square,quality){
+    return new Promise(function(res,rej){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        var w=img.naturalWidth,h=img.naturalHeight,sx=0,sy=0,sw=w,sh=h,cw,ch;
+        if(square){var s=Math.min(w,h);sx=(w-s)/2;sy=(h-s)/2;sw=sh=s;cw=ch=Math.min(max,s);}
+        else{var k=Math.min(1,max/Math.max(w,h));cw=Math.round(w*k);ch=Math.round(h*k);}
+        var c=document.createElement('canvas');c.width=cw;c.height=ch;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(img,sx,sy,sw,sh,0,0,cw,ch);
+        URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('이 사진은 열 수 없어요. 다른 사진으로 해 주세요.'));};
+      img.src=url;
+    });
+  }
+
+  function openForm(it,key){
+    var D=it?it.data:{},editing=!!it;
+    var w=dialog(editing?'내 소개 고치기':'내 소개 쓰기');
+    var f=el('form','fr-form');f.noValidate=true;f.autocomplete='off';
+    var F={};
+    var g1=group(f,'기본 정보','* 꼭 적어 주세요');
+    F.name=field(g1,{name:'name',label:'이름',req:true,max:30,ph:'동기들이 부를 이름',value:D.name,auto:'off'});
+    var two=el('div','fr-two');g1.appendChild(two);
+    F.birth=field(two,{name:'birth',label:'출생연도',req:true,type:'year',value:D.birth});
+    F.region=field(two,{name:'region',label:'사는 지역',req:true,max:40,ph:'예: 서울 마포구',value:D.region});
+    F.job=field(g1,{name:'job',label:'하는 일',req:true,max:60,ph:'예: 회사원, 필라테스 강사',value:D.job});
+    F.intro=field(g1,{name:'intro',label:'한 줄 소개',req:true,max:120,ph:'나를 한 줄로 소개해 주세요',value:D.intro});
+    var g2=group(f,'연락처');
+    F.phone=field(g2,{name:'phone',label:'전화번호',type:'tel',mode:'tel',max:20,ph:'010-0000-0000',value:D.phone,auto:'off'});
+    F.insta=field(g2,{name:'insta',label:'인스타 아이디',prefix:'@',max:40,ph:'아이디만 적어 주세요',value:D.insta,auto:'off'});
+    F.insta.autocapitalize='none';F.insta.spellcheck=false;
+    var g3=group(f,'사진','선택');
+    var pick=el('div','fr-pick'),prev=it?photoEl(it):photoEl({data:{name:D.name||''},thumb:''});pick.appendChild(prev);
+    var pl=el('label','fr-btn'),pt=el('span',null,it&&it.hasPhoto?'사진 바꾸기':'사진 고르기');pl.appendChild(pt);var file=el('input');file.type='file';file.accept='image/*';file.setAttribute('aria-label','사진 고르기');pl.appendChild(file);pick.appendChild(pl);
+    var rm=el('button','fr-btn','사진 빼기');rm.type='button';rm.hidden=!(it&&it.hasPhoto);pick.appendChild(rm);g3.appendChild(pick);
+    g3.appendChild(el('small','fr-note','얼굴이 잘 보이는 사진이면 좋아요. 목록에는 가운데를 동그랗게 잘라 보여 줘요.'));
+    var photo=null,removePhoto=false;
+    function setPrev(src){var n;if(src){n=el('img','fr-ph');n.src=src;n.alt='';}else{n=photoEl({data:{name:F.name.value||'?'},thumb:''});}prev.replaceWith(n);prev=n;}
+    file.addEventListener('change',function(){
+      var fl=file.files&&file.files[0];if(!fl)return;er.textContent='';pt.textContent='사진 준비 중…';
+      Promise.all([resize(fl,200,true,.8),resize(fl,1000,false,.82)]).then(function(r){
+        var th=r[0];if(th.length>44000)return resize(fl,160,true,.7).then(function(t2){return [t2,r[1]];});return r;
+      }).then(function(r){photo={thumb:r[0],photo:r[1]};removePhoto=false;setPrev(r[0]);pt.textContent='사진 바꾸기';rm.hidden=false;},function(e){er.textContent=e.message;pt.textContent='사진 고르기';});
+      file.value='';
+    });
+    rm.addEventListener('click',function(){photo=null;removePhoto=true;setPrev('');rm.hidden=true;pt.textContent='사진 고르기';});
+    var g4=group(f,'더 알려 주세요','선택, 쓰고 싶은 것만');
+    F.why=field(g4,{name:'why',label:'요가를 시작한 계기',type:'area',max:600,value:D.why});
+    var two2=el('div','fr-two');g4.appendChild(two2);
+    F.likePose=field(two2,{name:'likePose',label:'좋아하는 아사나',max:100,value:D.likePose});
+    F.hardPose=field(two2,{name:'hardPose',label:'어려운 아사나',max:100,value:D.hardPose});
+    F.moment=field(g4,{name:'moment',label:'TTC에서 기억에 남는 순간',type:'area',max:600,value:D.moment});
+    F.wantClass=field(g4,{name:'wantClass',label:'앞으로 하고 싶은 수업',type:'area',rows:2,max:400,value:D.wantClass});
+    F.toFriends=field(g4,{name:'toFriends',label:'동기들에게 한마디',type:'area',max:600,value:D.toFriends});
+    var g5=group(f,'수정 번호',editing?'바꿀 때만':null);
+    var pin=field(g5,{name:'pin',label:editing?'새 수정 번호':'수정 번호',req:!editing,type:'password',mode:'numeric',max:4,ph:'숫자 4자리',auto:'new-password',help:'나중에 다른 폰이나 컴퓨터에서 내 소개를 고칠 때 써요. 이 폰에서는 번호 없이 바로 고칠 수 있어요.'});
+    pin.pattern='[0-9]*';
+    var er=el('p','fr-err');er.setAttribute('aria-live','polite');w.foot.appendChild(er);
+    w.body.appendChild(f);
+    if(editing){var del=el('button','fr-btn warn sp','지우기');del.type='button';w.foot.appendChild(del);
+      del.addEventListener('click',function(){
+        if(del.getAttribute('data-sure')!=='1'){del.setAttribute('data-sure','1');del.textContent='정말 지울까요? 한 번 더 누르기';return;}
+        del.disabled=true;call({action:'delete',id:it.id,key:key}).then(function(){setMine(it.id,null);items=items.filter(function(x){return x.id!==it.id;});render();w.d.close();},function(e){er.textContent=e.message;del.disabled=false;});
+      });}
+    var cancel=el('button','fr-btn','닫기');cancel.type='button';cancel.addEventListener('click',function(){w.d.close();});w.foot.appendChild(cancel);
+    var save=el('button','fr-btn pri',editing?'저장하기':'올리기');save.type='button';w.foot.appendChild(save);
+    function submit(e){
+      if(e)e.preventDefault();er.textContent='';
+      var miss=['name','birth','region','job','intro'].filter(function(k){return !F[k].value.trim();});
+      if(miss.length){er.textContent='* 표시한 기본 정보를 모두 채워 주세요.';F[miss[0]].focus();return;}
+      var pv=pin.value.trim();
+      if((!editing||pv)&&!/^\d{4}$/.test(pv)){er.textContent='수정 번호는 숫자 4자리로 넣어 주세요.';pin.focus();return;}
+      var data={};Object.keys(F).forEach(function(k){data[k]=F[k].value.trim();});data.insta=data.insta.replace(/^@+/,'');
+      var o={action:'save',data:data};if(editing){o.id=it.id;o.key=key;}if(pv)o.pin=pv;
+      if(photo){o.thumb=photo.thumb;o.photo=photo.photo;}else if(removePhoto)o.removePhoto=true;
+      save.disabled=true;save.textContent=editing?'저장하는 중…':'올리는 중…';
+      call(o).then(function(j){
+        setMine(j.id,j.key);
+        var i=items.findIndex(function(x){return x.id===j.id;});if(i>=0)items[i]=j.item;else items.push(j.item);
+        render();w.d.close();say(editing?'고친 내용을 저장했어요.':'소개를 올렸어요. 고마워요!');
+        setTimeout(function(){if(msgEl.textContent.indexOf('저장했어요')>=0||msgEl.textContent.indexOf('올렸어요')>=0)say('');},5000);
+      },function(e){er.textContent=e.message;save.disabled=false;save.textContent=editing?'저장하기':'올리기';});
+    }
+    save.addEventListener('click',submit);f.addEventListener('submit',submit);
+    w.open();
+  }
+  writeBtn.addEventListener('click',function(){
+    var m=mine(),own=items.filter(function(x){return m[x.id];})[0];
+    if(own)openForm(own,m[own.id]);else openForm(null);
+  });
+
+  /* 화면이 열릴 때 불러오기 */
+  function check(){if(!view.hidden)load(false);}
+  new MutationObserver(check).observe(view,{attributes:true,attributeFilter:['hidden']});
+  check();
+})();
+</script>
 </body>
 </html>

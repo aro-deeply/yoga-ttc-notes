@@ -5159,9 +5159,9 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
 </section>
 <section class="hb-view fr" id="v-friends" data-view-id="friends" hidden>
   <div class="hb-vhead">
-    <span class="ey">12기 동기 · 수료 전에 서로 알아 가기</span>
+    <span class="ey">12기 동기</span>
     <h2>동기 소개</h2>
-    <p>수료 전에 서로 조금 더 알고 헤어지면 좋겠어요. 시간 날 때 편하게 적어 주세요. 올린 뒤에도 언제든 고칠 수 있어요.</p>
+    <p>시간 날 때 적어 주세요. 올린 뒤에도 수정돼요.</p>
   </div>
   <div class="fr-bar">
     <button type="button" class="fr-btn pri" id="fr-write">내 소개 쓰기</button>
@@ -5173,7 +5173,7 @@ details.sq-q ul{padding:0 16px 14px 2.2em!important}
   </div>
   <div class="fr-msg" id="fr-msg" hidden></div>
   <ul class="fr-list" id="fr-list"></ul>
-  <p class="fr-foot">적은 내용과 연락처는 사이트 비밀번호를 아는 12기 동기가 볼 수 있고, 고래 선생님들께 보여 드릴 수도 있어요.</p>
+  <p class="fr-foot">적은 내용과 연락처는 사이트 비밀번호를 아는 12기 동기가 볼 수 있어요. 고래 선생님들께 보여 드릴 수도 있어요.</p>
 </section>
     <nav class="pager" id="pager" aria-label="이전·다음 자료"></nav>
   </main>
@@ -6440,7 +6440,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
   function call(o){
     o.pw=pw();
     var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},40000);
-    return fetch(FR_URL,{method:'POST',body:JSON.stringify(o),signal:ctl?ctl.signal:undefined,redirect:'follow'}).then(function(r){return r.json();}).then(function(j){clearTimeout(t);if(j&&j.error){var e=new Error(j.error);e.code=j.code;throw e;}return j;},function(e){clearTimeout(t);throw new Error(e&&e.name==='AbortError'?'응답이 늦어요. 잠시 후 다시 해 주세요.':'연결이 안 돼요. 인터넷을 확인하고 다시 해 주세요.');});
+    return fetch(FR_URL,{method:'POST',body:JSON.stringify(o),signal:ctl?ctl.signal:undefined,redirect:'follow'}).then(function(r){return r.json();}).then(function(j){clearTimeout(t);if(j&&j.error){var e=new Error(j.error);e.code=j.code;throw e;}return j;},function(e){clearTimeout(t);throw new Error(e&&e.name==='AbortError'?'응답이 늦어요. 다시 시도해 주세요.':'연결이 안 돼요. 다시 시도해 주세요.');});
   }
   function say(t){msgEl.hidden=!t;msgEl.textContent=t||'';}
 
@@ -6459,8 +6459,8 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     listEl.innerHTML='';
     var m=mine(),mineIds=items.filter(function(it){return m[it.id];});
     writeBtn.textContent=mineIds.length?'내 소개 고치기':'내 소개 쓰기';
-    countEl.textContent=loaded?('12기 '+TOTAL+'명 중 '+items.length+'명이 올렸어요'):'';
-    if(loaded&&!items.length){listEl.appendChild(el('li','fr-empty','아직 올린 소개가 없어요. 첫 번째로 적어 주세요.'));return;}
+    countEl.textContent=loaded?(items.length+' / '+TOTAL+'명'):'';
+    if(loaded&&!items.length){listEl.appendChild(el('li','fr-empty','아직 올라온 소개가 없어요.'));return;}
     sorted().forEach(function(it){
       var li=el('li'),b=el('button','fr-card');b.type='button';
       b.appendChild(photoEl(it));
@@ -6475,15 +6475,15 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     });
   }
   function load(force){
-    if(!FR_URL){say('아직 준비 중이에요. 곧 열릴 거예요.');writeBtn.disabled=true;return;}
+    if(!FR_URL){say('준비 중이에요.');writeBtn.disabled=true;return;}
     if(loading||(loaded&&!force))return;
-    loading=true;if(!loaded)say('불러오는 중이에요…');
+    loading=true;if(!loaded)say('불러오는 중…');
     if(!pw()){loading=false;askSitePw('');return;}
     call({action:'list'}).then(function(j){items=j.items||[];loaded=true;say('');render();},function(e){if(e.code===401)askSitePw('비밀번호가 맞지 않아요.');else say(e.message);}).then(function(){loading=false;});
   }
   function askSitePw(err){
     say('');msgEl.hidden=false;
-    var f=el('form','fr-pw');f.appendChild(el('span',null,'처음 한 번만 사이트 비밀번호를 넣어 주세요.'));
+    var f=el('form','fr-pw');f.appendChild(el('span',null,'사이트 비밀번호를 한 번 더 넣어 주세요.'));
     var r=el('div','fr-pw-row'),i=el('input');i.type='password';i.autocapitalize='none';i.setAttribute('aria-label','사이트 비밀번호');r.appendChild(i);
     var b=el('button','fr-btn pri','확인');b.type='submit';r.appendChild(b);f.appendChild(r);
     if(err)f.appendChild(el('span','fr-err',err));
@@ -6532,7 +6532,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     var dl=el('dl','fr-qa'),any=false;
     QA.forEach(function(q){if(D[q[0]]){any=true;var g=el('div');g.appendChild(el('dt',null,q[1]));g.appendChild(el('dd',null,D[q[0]]));dl.appendChild(g);}});
     if(any)w.body.appendChild(dl);
-    var key=mine()[it.id],eb=el('button','fr-btn'+(key?' pri':''),key?'내 소개 고치기':'내 소개라면 고치기');eb.type='button';
+    var key=mine()[it.id],eb=el('button','fr-btn'+(key?' pri':''),'수정');eb.type='button';
     eb.addEventListener('click',function(){w.d.close();key?openForm(it,key):askPin(it);});
     w.foot.appendChild(eb);
     w.open();
@@ -6541,7 +6541,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
   function askPin(it){
     var w=dialog('내 소개 고치기');
     var f=el('form','fr-form');f.noValidate=true;
-    f.appendChild(el('p','fr-note','"'+it.data.name+'" 소개를 올릴 때 정한 수정 번호 4자리를 넣어 주세요.'));
+    f.appendChild(el('p','fr-note','올릴 때 정한 수정 번호 4자리'));
     var lab=el('label','fr-f');lab.appendChild(el('span',null,'수정 번호'));var inp=el('input');inp.type='password';inp.inputMode='numeric';inp.maxLength=4;inp.autocomplete='off';inp.pattern='[0-9]*';lab.appendChild(inp);f.appendChild(lab);
     var er=el('p','fr-err');er.setAttribute('aria-live','polite');f.appendChild(er);w.body.appendChild(f);
     var ok=el('button','fr-btn pri','확인');ok.type='button';w.foot.appendChild(ok);
@@ -6556,7 +6556,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
   function field(parent,o){
     var lab=el('label','fr-f'),s=el('span',null,o.label);if(o.req){var i=el('i','','*');i.setAttribute('aria-hidden','true');s.appendChild(i);}lab.appendChild(s);
     var inp;
-    if(o.type==='year'){inp=el('select');var op=el('option',null,'선택해 주세요');op.value='';inp.appendChild(op);for(var y=NOW_Y-15;y>=1945;y--){var p=el('option',null,y+'년');p.value=String(y);inp.appendChild(p);}}
+    if(o.type==='year'){inp=el('select');var op=el('option',null,'선택');op.value='';inp.appendChild(op);for(var y=NOW_Y-15;y>=1945;y--){var p=el('option',null,y+'년');p.value=String(y);inp.appendChild(p);}}
     else if(o.type==='area'){inp=el('textarea');inp.rows=o.rows||3;}
     else{inp=el('input');inp.type=o.type||'text';}
     inp.name=o.name;if(o.max)inp.maxLength=o.max;if(o.ph)inp.placeholder=o.ph;if(o.req)inp.required=true;if(o.mode)inp.inputMode=o.mode;if(o.auto)inp.autocomplete=o.auto;
@@ -6577,7 +6577,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
         var c=document.createElement('canvas');c.width=cw;c.height=ch;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(img,sx,sy,sw,sh,0,0,cw,ch);
         URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',quality));
       };
-      img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('이 사진은 열 수 없어요. 다른 사진으로 해 주세요.'));};
+      img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('열 수 없는 사진이에요.'));};
       img.src=url;
     });
   }
@@ -6587,33 +6587,33 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     var w=dialog(editing?'내 소개 고치기':'내 소개 쓰기');
     var f=el('form','fr-form');f.noValidate=true;f.autocomplete='off';
     var F={};
-    var g1=group(f,'기본 정보','* 꼭 적어 주세요');
-    F.name=field(g1,{name:'name',label:'이름',req:true,max:30,ph:'동기들이 부를 이름',value:D.name,auto:'off'});
+    var g1=group(f,'기본 정보','* 필수');
+    F.name=field(g1,{name:'name',label:'이름',req:true,max:30,ph:'부르는 이름',value:D.name,auto:'off'});
     var two=el('div','fr-two');g1.appendChild(two);
     F.birth=field(two,{name:'birth',label:'출생연도',req:true,type:'year',value:D.birth});
     F.region=field(two,{name:'region',label:'사는 지역',req:true,max:40,ph:'예: 서울 마포구',value:D.region});
     F.job=field(g1,{name:'job',label:'하는 일',req:true,max:60,ph:'예: 회사원, 필라테스 강사',value:D.job});
-    F.intro=field(g1,{name:'intro',label:'한 줄 소개',req:true,max:120,ph:'나를 한 줄로 소개해 주세요',value:D.intro});
+    F.intro=field(g1,{name:'intro',label:'한 줄 소개',req:true,max:120,value:D.intro});
     var g2=group(f,'연락처');
     F.phone=field(g2,{name:'phone',label:'전화번호',type:'tel',mode:'tel',max:20,ph:'010-0000-0000',value:D.phone,auto:'off'});
-    F.insta=field(g2,{name:'insta',label:'인스타 아이디',prefix:'@',max:40,ph:'아이디만 적어 주세요',value:D.insta,auto:'off'});
+    F.insta=field(g2,{name:'insta',label:'인스타 아이디',prefix:'@',max:40,value:D.insta,auto:'off'});
     F.insta.autocapitalize='none';F.insta.spellcheck=false;
     var g3=group(f,'사진','선택');
     var pick=el('div','fr-pick'),prev=it?photoEl(it):photoEl({data:{name:D.name||''},thumb:''});pick.appendChild(prev);
     var pl=el('label','fr-btn'),pt=el('span',null,it&&it.hasPhoto?'사진 바꾸기':'사진 고르기');pl.appendChild(pt);var file=el('input');file.type='file';file.accept='image/*';file.setAttribute('aria-label','사진 고르기');pl.appendChild(file);pick.appendChild(pl);
     var rm=el('button','fr-btn','사진 빼기');rm.type='button';rm.hidden=!(it&&it.hasPhoto);pick.appendChild(rm);g3.appendChild(pick);
-    g3.appendChild(el('small','fr-note','얼굴이 잘 보이는 사진이면 좋아요. 목록에는 가운데를 동그랗게 잘라 보여 줘요.'));
+    g3.appendChild(el('small','fr-note','목록에는 사진 가운데가 동그랗게 보여요.'));
     var photo=null,removePhoto=false;
     function setPrev(src){var n;if(src){n=el('img','fr-ph');n.src=src;n.alt='';}else{n=photoEl({data:{name:F.name.value||'?'},thumb:''});}prev.replaceWith(n);prev=n;}
     file.addEventListener('change',function(){
-      var fl=file.files&&file.files[0];if(!fl)return;er.textContent='';pt.textContent='사진 준비 중…';
+      var fl=file.files&&file.files[0];if(!fl)return;er.textContent='';pt.textContent='준비 중…';
       Promise.all([resize(fl,200,true,.8),resize(fl,1000,false,.82)]).then(function(r){
         var th=r[0];if(th.length>44000)return resize(fl,160,true,.7).then(function(t2){return [t2,r[1]];});return r;
       }).then(function(r){photo={thumb:r[0],photo:r[1]};removePhoto=false;setPrev(r[0]);pt.textContent='사진 바꾸기';rm.hidden=false;},function(e){er.textContent=e.message;pt.textContent='사진 고르기';});
       file.value='';
     });
     rm.addEventListener('click',function(){photo=null;removePhoto=true;setPrev('');rm.hidden=true;pt.textContent='사진 고르기';});
-    var g4=group(f,'더 알려 주세요','선택, 쓰고 싶은 것만');
+    var g4=group(f,'더 적기','선택');
     F.why=field(g4,{name:'why',label:'요가를 시작한 계기',type:'area',max:600,value:D.why});
     var two2=el('div','fr-two');g4.appendChild(two2);
     F.likePose=field(two2,{name:'likePose',label:'좋아하는 아사나',max:100,value:D.likePose});
@@ -6622,13 +6622,13 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     F.wantClass=field(g4,{name:'wantClass',label:'앞으로 하고 싶은 수업',type:'area',rows:2,max:400,value:D.wantClass});
     F.toFriends=field(g4,{name:'toFriends',label:'동기들에게 한마디',type:'area',max:600,value:D.toFriends});
     var g5=group(f,'수정 번호',editing?'바꿀 때만':null);
-    var pin=field(g5,{name:'pin',label:editing?'새 수정 번호':'수정 번호',req:!editing,type:'password',mode:'numeric',max:4,ph:'숫자 4자리',auto:'new-password',help:'나중에 다른 폰이나 컴퓨터에서 내 소개를 고칠 때 써요. 이 폰에서는 번호 없이 바로 고칠 수 있어요.'});
+    var pin=field(g5,{name:'pin',label:editing?'새 수정 번호':'수정 번호',req:!editing,type:'password',mode:'numeric',max:4,ph:'숫자 4자리',auto:'new-password',help:'다른 기기에서 고칠 때 필요해요.'});
     pin.pattern='[0-9]*';
     var er=el('p','fr-err');er.setAttribute('aria-live','polite');w.foot.appendChild(er);
     w.body.appendChild(f);
     if(editing){var del=el('button','fr-btn warn sp','지우기');del.type='button';w.foot.appendChild(del);
       del.addEventListener('click',function(){
-        if(del.getAttribute('data-sure')!=='1'){del.setAttribute('data-sure','1');del.textContent='정말 지울까요? 한 번 더 누르기';return;}
+        if(del.getAttribute('data-sure')!=='1'){del.setAttribute('data-sure','1');del.textContent='한 번 더 누르면 지워져요';return;}
         del.disabled=true;call({action:'delete',id:it.id,key:key}).then(function(){setMine(it.id,null);items=items.filter(function(x){return x.id!==it.id;});render();w.d.close();},function(e){er.textContent=e.message;del.disabled=false;});
       });}
     var cancel=el('button','fr-btn','닫기');cancel.type='button';cancel.addEventListener('click',function(){w.d.close();});w.foot.appendChild(cancel);
@@ -6636,9 +6636,9 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
     function submit(e){
       if(e)e.preventDefault();er.textContent='';
       var miss=['name','birth','region','job','intro'].filter(function(k){return !F[k].value.trim();});
-      if(miss.length){er.textContent='* 표시한 기본 정보를 모두 채워 주세요.';F[miss[0]].focus();return;}
+      if(miss.length){er.textContent='* 필수 항목을 채워 주세요.';F[miss[0]].focus();return;}
       var pv=pin.value.trim();
-      if((!editing||pv)&&!/^\d{4}$/.test(pv)){er.textContent='수정 번호는 숫자 4자리로 넣어 주세요.';pin.focus();return;}
+      if((!editing||pv)&&!/^\d{4}$/.test(pv)){er.textContent='수정 번호는 숫자 4자리예요.';pin.focus();return;}
       var data={};Object.keys(F).forEach(function(k){data[k]=F[k].value.trim();});data.insta=data.insta.replace(/^@+/,'');
       var o={action:'save',data:data};if(editing){o.id=it.id;o.key=key;}if(pv)o.pin=pv;
       if(photo){o.thumb=photo.thumb;o.photo=photo.photo;}else if(removePhoto)o.removePhoto=true;
@@ -6646,8 +6646,8 @@ btns.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;btn
       call(o).then(function(j){
         setMine(j.id,j.key);
         var i=items.findIndex(function(x){return x.id===j.id;});if(i>=0)items[i]=j.item;else items.push(j.item);
-        render();w.d.close();say(editing?'고친 내용을 저장했어요.':'소개를 올렸어요. 고마워요!');
-        setTimeout(function(){if(msgEl.textContent.indexOf('저장했어요')>=0||msgEl.textContent.indexOf('올렸어요')>=0)say('');},5000);
+        render();w.d.close();say(editing?'저장했어요.':'올렸어요.');
+        setTimeout(function(){if(msgEl.textContent==='저장했어요.'||msgEl.textContent==='올렸어요.')say('');},5000);
       },function(e){er.textContent=e.message;save.disabled=false;save.textContent=editing?'저장하기':'올리기';});
     }
     save.addEventListener('click',submit);f.addEventListener('submit',submit);

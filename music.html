@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실기 3조 음악</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14171c;color:#f2f2f2;font:16px/1.45 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1100px;margin:0 auto;padding:20px 20px 40px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:#9aa3ad;margin:0 0 18px;font-size:15px}
+#now{background:#1f2630;border-radius:14px;padding:16px 20px;margin-bottom:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#now .t{flex:1 1 300px}
+#now b{font-size:24px;display:block}
+#now span{color:#b9c2cc}
+#bar{height:8px;background:#2d3642;border-radius:4px;margin-top:10px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#f5c84c}
+#stop{font:700 20px Pretendard,sans-serif;background:#e2574c;color:#fff;border:0;border-radius:12px;padding:16px 26px;cursor:pointer}
+#stop:disabled{opacity:.35;cursor:default}
+#sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.s{font:inherit;text-align:left;color:#f2f2f2;background:#232a33;border:3px solid #2f3843;border-radius:14px;padding:16px 18px;cursor:pointer}
+.s:hover{border-color:#5b6b7d}
+.s.on{border-color:#f5c84c;background:#2e2a1c}
+.s.done{opacity:.55}
+.s .n{font-size:30px;font-weight:800;color:#f5c84c;margin-right:10px}
+.s .k{font-size:24px;font-weight:800}
+.s ul{margin:8px 0 0;padding:0;list-style:none;color:#c6cdd5;font-size:15px}
+.s li.p{color:#fff;font-weight:700}
+.s li.p::before{content:"▶ ";color:#f5c84c}
+.note{color:#8b95a1;font-size:14px;margin-top:18px}
+#err{display:none;background:#5a1f1f;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+#pw{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style></head><body>
+<main>
+<h1>요가 TTC 실기시험 · 3조 음악</h1>
+<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 같은 세트 안 곡은 자동으로 페이드되어 넘어가고, 세트가 끝나면 스스로 멈춰요.</p>
+<div id="err"></div>
+<div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><div id="bar"><i id="bi"></i></div></div>
+<button id="stop" disabled>천천히 멈추기</button></div>
+<div id="sets"></div>
+<p class="note">시작할 때 3초 동안 소리가 커지고, 곡 끝 6초 전부터 작아져요. 재생 중 다른 번호를 누르면 지금 곡을 줄이고 그 세트로 넘어가요.</p>
+</main>
+<div id="pw"><div id="yt"></div></div>
+<script>
+{
+const PL="PLSb3KPqKsSVU";
+// 플레이리스트 안 순서(0부터). 플레이리스트 위쪽 10곡 순서를 바꾸면 이 번호도 바꿔야 함
+const SETS=[
+ {k:"환영",t:[["Okinawa","92914",0]]},
+ {k:"웜업",t:[["Offering","Parijat",1]]},
+ {k:"수리야나마스카라",t:[["Sekar","Jalan Jalan",2]]},
+ {k:"설명세트",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
+ {k:"플로우",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
+ {k:"쿨다운",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
+ {k:"사바아사나",t:[["Journey to Peace","Liquid Mind",9]]}
+];
+const FIN=3000,FOUT=6000,$=i=>document.getElementById(i);
+let P,ids=[],ready=false,cur=-1,ti=0,vol=0,fade=null,busy=false,ended=new Set();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function draw(){
+ $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><span class="n">${i+1}</span><span class="k">${esc(s.k)}</span><ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])} · ${esc(x[1])}</li>`).join("")}</ul></button>`).join("");
+}
+function ramp(to,ms,done){
+ clearInterval(fade);const from=vol,st=Date.now();
+ fade=setInterval(()=>{const r=Math.min(1,(Date.now()-st)/ms);vol=from+(to-from)*r;try{P.setVolume(Math.round(vol))}catch(e){}if(r>=1){clearInterval(fade);fade=null;done&&done()}},80);
+}
+function start(i,j){
+ const id=ids[SETS[i].t[j][2]];
+ if(!id){err("플레이리스트를 아직 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.");busy=false;return}
+ cur=i;ti=j;busy=false;vol=0;P.setVolume(0);P.unMute();
+ P.loadVideoById(id);ramp(100,FIN);
+ $("stop").disabled=false;$("err").style.display="none";show();draw();
+}
+function err(t){$("err").style.display="block";$("err").textContent=t}
+const f=v=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
+function show(){
+ if(cur<0){$("nt").textContent=ready?"대기 중":"불러오는 중…";$("ns").textContent=ready?"재생할 세트 번호를 누르세요":"플레이리스트를 불러오고 있어요";$("bi").style.width="0";return}
+ const s=SETS[cur];
+ let d=0,c=0,tt="";try{d=P.getDuration()||0;c=P.getCurrentTime()||0;tt=P.getVideoData().title||""}catch(e){}
+ $("nt").textContent=`${cur+1} ${s.k}`;
+ $("ns").textContent=`${tt||s.t[ti][0]}  (${s.t.length>1?(ti+1)+"/"+s.t.length+"곡, ":""}${d?f(c)+" / "+f(d):"불러오는 중"})`;
+ $("bi").style.width=d?(c/d*100)+"%":"0";
+}
+function finish(){
+ try{P.pauseVideo()}catch(e){}
+ ended.add(cur);cur=-1;busy=false;$("stop").disabled=true;show();draw();
+}
+function next(){if(cur<0)return;if(ti+1<SETS[cur].t.length)start(cur,ti+1);else finish()}
+setInterval(()=>{
+ if(!ready)return;show();if(cur<0||busy)return;
+ let d=0,c=0;try{d=P.getDuration();c=P.getCurrentTime()}catch(e){}
+ if(d>0&&c>0&&d-c<FOUT/1000){busy=true;ramp(0,Math.max(500,(d-c)*1000-300),next)}
+},250);
+$("sets").addEventListener("click",e=>{
+ const b=e.target.closest(".s");if(!b||!ready)return;const i=+b.dataset.i;
+ if(cur>=0){if(!busy){busy=true;ramp(0,1500,()=>start(i,0))}}else start(i,0);
+});
+$("stop").addEventListener("click",()=>{if(cur<0)return;busy=true;$("stop").disabled=true;ramp(0,5000,finish)});
+window.onYouTubeIframeAPIReady=()=>{
+ P=new YT.Player("yt",{width:200,height:120,playerVars:{playsinline:1,controls:0,rel:0,listType:"playlist",list:PL},
+  events:{onReady:()=>{
+    let n=0;const w=setInterval(()=>{n++;const l=P.getPlaylist&&P.getPlaylist();
+     if(l&&l.length){clearInterval(w);ids=l;ready=true;if(l.length<10)err(`플레이리스트에서 ${l.length}곡만 불러왔어요. 재생이 막힌 곡이 있으면 순서가 밀릴 수 있어요. 화면에 뜨는 곡 제목을 꼭 확인하세요.`);show()}
+     else if(n>40){clearInterval(w);err("플레이리스트를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.")}},250)},
+   onStateChange:e=>{if(e.data===0&&cur>=0&&!busy){busy=true;next()}},
+   onError:e=>{const x=cur>=0?SETS[cur].t[ti][0]:"";err(`"${x}" 재생 오류(코드 ${e.data}). 유튜브에서 다른 사이트 재생이 막힌 곡일 수 있어요. 다음 곡으로 넘어갑니다.`);if(cur>=0){busy=true;setTimeout(next,1500)}}}});
+};
+draw();show();
+const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.body.appendChild(s);
+}
+</script>
+</body></html>

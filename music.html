@@ -41,7 +41,7 @@ h1{font-size:26px;margin:0 0 4px}
 <div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
 <button id="stop" disabled>천천히 멈추기</button></div>
 <div id="sets"></div>
-<p class="note">시작할 때 3초 동안 소리가 커지고, 세트 마지막 곡은 끝 6초 전부터 작아져요. 재생 중 다른 번호를 누르면 지금 곡을 줄이고 그 세트로 넘어가요. 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
+<p class="note">시작할 때 3초 동안 소리가 커지고, 세트 마지막 곡은 끝 6초 전부터 작아져요. 재생 중 다른 번호를 누르면 두 곡이 5초 동안 겹치며 그 세트로 넘어가요. 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
 </main>
 <div id="pw"><div id="yt"></div><div id="yt2"></div></div>
 <script>
@@ -83,6 +83,15 @@ function start(i){
  halt(1-act);cur=i;ti=0;busy=false;play(act,id,FIN);
  $("stop").disabled=false;$("err").style.display="none";show();draw();
 }
+// 재생 중 다른 세트로: 앞 곡은 줄고 새 곡은 동시에 커지며 SX(5초) 동안 겹침
+const SX=5000;
+function switchSet(i){
+ const id=idOf(i,0);if(!id)return;
+ busy=true;const o=act,nx=1-act;halt(nx);
+ cur=i;ti=0;act=nx;play(nx,id,SX);
+ ramp(o,0,SX,()=>{halt(o);busy=false});
+ $("stop").disabled=false;$("err").style.display="none";show();draw();
+}
 function cross(){
  const nx=1-act,id=idOf(cur,ti+1),old=act;
  if(!id){finish();return}
@@ -114,7 +123,7 @@ setInterval(()=>{
 },250);
 $("sets").addEventListener("click",e=>{
  const b=e.target.closest(".s");if(!b||!ready)return;const i=+b.dataset.i;
- if(cur>=0){if(busy)return;busy=true;const o=act;ramp(o,0,1500,()=>{halt(o);start(i)})}else start(i);
+ if(cur>=0){if(busy)return;switchSet(i)}else start(i);
 });
 $("stop").addEventListener("click",()=>{if(cur<0)return;busy=true;$("stop").disabled=true;let n=0;const d=()=>{if(++n===2)finish()};ramp(0,0,5000,d);ramp(1,0,5000,d)});
 function onErr(k,e){if(k!==act||cur<0)return;const x=SETS[cur].t[ti][0];err(`"${x}" 재생 오류(코드 ${e.data}). 유튜브에서 다른 사이트 재생이 막힌 곡일 수 있어요.`);if(ti+1<SETS[cur].t.length){busy=true;setTimeout(cross,1000)}else finish()}

@@ -68,8 +68,9 @@ function ramp(k,to,ms,done){
  fd[k]=setInterval(()=>{const r=Math.min(1,(Date.now()-st)/ms);vol[k]=from+(to-from)*r;try{P[k].setVolume(Math.round(vol[k]))}catch(e){}if(r>=1){clearInterval(fd[k]);fd[k]=null;done&&done()}},80);
 }
 function idOf(i,j){return ids[SETS[i].t[j][2]]}
+// 점검용: 주소 끝에 #test 를 붙이면 세트 첫 곡을 끝나기 20초 전부터 틀어 크로스페이드를 바로 들어 볼 수 있음
 const TEST=location.hash==="#test";
-function play(k,id,ms){vol[k]=0;P[k].setVolume(0);P[k].unMute();P[k].loadVideoById(TEST?{videoId:id,startSeconds:k===act&&ti===0?240:0}:id);ramp(k,100,ms)}
+function play(k,id,ms){vol[k]=0;P[k].setVolume(0);P[k].unMute();P[k].loadVideoById(id);ramp(k,100,ms);if(TEST&&ti===0){const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true)}},300);setTimeout(()=>clearInterval(w),8000)}}
 function halt(k){clearInterval(fd[k]);fd[k]=null;vol[k]=0;try{P[k].setVolume(0);P[k].pauseVideo()}catch(e){}}
 function start(i){
  const id=idOf(i,0);
@@ -117,8 +118,8 @@ window.onYouTubeIframeAPIReady=()=>{
  P[0]=new YT.Player("yt",{width:200,height:120,playerVars:{playsinline:1,controls:0,rel:0,listType:"playlist",list:PL},
   events:{onReady:()=>{
     let n=0;const w=setInterval(()=>{n++;const l=P[0].getPlaylist&&P[0].getPlaylist();
-     if(l&&l.length||TEST){clearInterval(w);ids=TEST?["k5Gy0nA_PLA","Lm_2phEF8TM","k5Gy0nA_PLA","k5Gy0nA_PLA","Lm_2phEF8TM"]:l;P[0].stopVideo();if(++okN===2)ready=true;if(!TEST&&l.length<10)err(`플레이리스트에서 ${l.length}곡만 불러왔어요. 재생이 막힌 곡이 있으면 순서가 밀릴 수 있어요. 화면에 뜨는 곡 제목을 꼭 확인하세요.`);show()}
-     else if(n>40&&!TEST){clearInterval(w);err("플레이리스트를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.")}},250)},
+     if(l&&l.length){clearInterval(w);ids=l;P[0].stopVideo();if(++okN===2)ready=true;if(l.length<10)err(`플레이리스트에서 ${l.length}곡만 불러왔어요. 재생이 막힌 곡이 있으면 순서가 밀릴 수 있어요. 화면에 뜨는 곡 제목을 꼭 확인하세요.`);show()}
+     else if(n>40){clearInterval(w);err("플레이리스트를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.")}},250)},
    onStateChange:e=>onState(0,e),onError:e=>onErr(0,e)}});
  P[1]=new YT.Player("yt2",{width:200,height:120,playerVars:{playsinline:1,controls:0,rel:0},
   events:{onReady:()=>{if(++okN===2&&ids.length)ready=true;show()},onStateChange:e=>onState(1,e),onError:e=>onErr(1,e)}});

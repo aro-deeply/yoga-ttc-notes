@@ -54,10 +54,86 @@ h1{font-size:26px;margin:0 0 4px}
 .note{color:#8b95a1;font-size:14px;margin-top:18px}
 #err{display:none;background:#5a1f1f;border-radius:10px;padding:12px 16px;margin-bottom:14px}
 #pw{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* ===== 화면 다듬기(모양만) ===== */
+body{background:#0f1215;color:#eceff3;font-size:15px}
+main{max-width:1040px;padding:28px 20px 48px}
+h1{font-size:23px;font-weight:800;color:#f4f6f8;letter-spacing:-.01em;margin:0 0 4px}
+.sub{font-size:14px;color:#7d8690;margin:0 0 18px}
+#now{background:#171b20;border:1px solid #242a31;border-radius:16px;padding:18px 20px;gap:14px 18px;margin-bottom:16px}
+#now .t{flex:1 1 320px}
+#now b{font-size:20px;font-weight:800}
+#now span{font-size:14px;color:#8b949e}
+#seek{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:#2a3038;margin-top:14px;accent-color:#e9b949}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#e9b949;border:3px solid #171b20;box-shadow:0 0 0 1px #e9b949}
+#seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#e9b949;border:3px solid #171b20}
+#seek:disabled{opacity:.4}
+#vc{gap:2px;background:#1f242b;border:1px solid #2c333b;border-radius:12px;padding:3px;font-size:13px;color:#8b949e}
+#vc>button{width:38px;height:38px;font-size:20px;font-weight:600;border:0;background:transparent;border-radius:9px;color:#d5dae0}
+#vc>button:hover{background:#2a3038}
+#vc b{font-size:16px;min-width:48px}
+#vc small{font-size:12px;color:#6e7781;padding-right:8px}
+#vc{padding-left:12px}
+#dim{font-size:15px;font-weight:700;padding:12px 16px;border-radius:12px;background:transparent;color:#8fb6ec;border:1px solid #3c5a82}
+#dim:hover{background:#1c2633}
+#dim:disabled{opacity:1;color:#6e7781;border-color:#2c333b}
+#stop{font-size:15px;font-weight:700;padding:12px 18px;border-radius:12px;background:#2a1d1d;color:#f08a80;border:1px solid #5a2f2c}
+#stop:hover{background:#352222}
+#stop:disabled{opacity:.35}
+#sets{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.s{background:#171b20;border:1px solid #242a31;border-radius:14px;padding:14px 16px 14px;transition:border-color .15s,background .15s}
+.s:hover{border-color:#3a424c}
+.s.on{border-color:#e9b949;background:#1f1d16;box-shadow:inset 3px 0 0 #e9b949}
+.s.done{opacity:.5}
+.s .h{gap:10px}
+.s .n{font-size:20px;font-weight:800;color:#e9b949;min-width:16px}
+.s .k{font-size:18px}
+.s .w{background:transparent;color:#8b949e;border:1px solid #2f363e;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px}
+.s.on .w{color:#e9b949;border-color:#5c4c22}
+.s .c{font-size:13.5px;color:#a2abb5;margin-top:8px}
+.s ul{margin-top:8px;font-size:13.5px;color:#7d8690;border-top:1px solid #222830;padding-top:8px}
+.s li{padding:1px 0}
+.s li.p{color:#f4f6f8}
+.s li.p::before{color:#e9b949}
+.s li.r{font-size:12.5px;color:#6e7781}
+.note{margin-top:22px;font-size:13px;color:#7d8690}
+.note summary{cursor:pointer;color:#8b949e;font-weight:600;list-style:none}
+.note summary::-webkit-details-marker{display:none}
+.note summary::before{content:"+ "}
+.note[open] summary::before{content:"− "}
+.note ul{margin:8px 0 0;padding-left:18px;line-height:1.7}
+#err{background:#2d1a1a;border:1px solid #5a2f2c;color:#f3c3bd;font-size:14px}
+.ver{color:#4f5760;font-size:12px;margin-top:14px}
+@media (max-width:600px){
+ main{padding:18px 14px 40px}
+ h1{font-size:20px}
+ #now{padding:14px;border-radius:14px}
+ #now .t{flex-basis:100%}
+ #dim,#stop{flex:1 1 auto}
+ #sets{grid-template-columns:1fr}
+}
+
+#pr{background:#141a22;border:1px solid #223041;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+#who{gap:4px;background:#0f1419;border:1px solid #223041;border-radius:12px;padding:4px;display:inline-flex;margin-bottom:10px}
+#who span{font-size:13px;color:#7f93a8;padding:0 8px 0 6px;margin:0}
+#who a{font-size:14px;font-weight:700;padding:7px 14px;border:0;border-radius:9px;background:transparent;color:#b8c6d4}
+#who a.on{background:#e9b949;color:#14171c}
+#route{font-size:14px;color:#a9b8c7;margin:0 0 10px}
+#pr .pt{margin-bottom:10px}
+#pr .pt b{font-size:15px;color:#dfe7ef}
+#pr .pt span{font-size:13px;color:#7f93a8}
+#pr .pb{gap:8px}
+#pr button{font-size:15px;padding:10px 16px;border-radius:11px;background:#1e2b3a;color:#dbe6f1;border:1px solid #2f4560}
+#pr button.on{background:#e9b949;color:#14171c;border-color:#e9b949}
+#pw2{font-size:16px;color:#dfe7ef}
+#pw2 b{color:#e9b949}
+#pc{font-size:14px;color:#a9b8c7}
+#ph{font-size:13px;color:#6f8399}
+#ios{background:#1f1b12!important;border:1px solid #5c4c22!important;color:#e8dcc0}
 </style></head><body>
 <main>
 <h1 id="ttl">요가 TTC 실기시험 · 3조 음악</h1>
-<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요. <span style="color:#6f7a86">(연습 페이지 버전 12/18 00:10)</span></p>
+<p class="sub">번호를 누르면 그 세트가 재생돼요</p>
 <div id="pr">
 <div id="who"></div>
 <div id="route"></div>
@@ -71,7 +147,14 @@ h1{font-size:26px;margin:0 0 4px}
 <div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
 <span id="vc">소리<button id="vm" aria-label="소리 줄이기">−</button><b id="vv">100%</b><button id="vp" aria-label="소리 키우기">+</button><small id="vd"></small></span><button id="dim">인사 시작: 소리 20%로</button><button id="stop" disabled>천천히 멈추기</button></div>
 <div id="sets"></div>
-<p class="note">시작할 때 8초 동안 소리가 커지고, 세트 마지막 곡은 끝 8초 전부터 작아져요. 곡이 넘어갈 때(세트 안, 다른 번호 누를 때 모두)는 앞 곡이 10초 동안 잦아들고, 4초 뒤부터 새 곡이 12초 동안 천천히 커져요. "천천히 멈추기"는 8초 동안 줄어들어요. 1번 환영은 평소 소리로 계속 반복되다가, 인사를 시작할 때 파란 "인사 시작" 버튼을 누르면 5초 동안 줄어들어 20%로 계속 반복돼요. 2번 웜업부터는 원래 소리 크기예요. 재생 중에는 "소리 − / +"로 지금 세트 소리를 10%씩 바꿀 수 있고, 바꾼 값은 이 기기에 세트별로 기억돼요(기본값과 다르면 옆에 기본값이 보여요). 2번 웜업과 3번 수리야는 곡이 끝나면 같은 곡이 처음부터 한 번 더 이어져요(곡 끝의 소리가 거의 없는 부분은 건너뛰고, 끝 20초 전 음악이 남아 있을 때 5초 동안 짧게 겹쳐 넘어가요). 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
+<details class="note"><summary>재생 방식 자세히</summary><ul>
+<li>시작할 때 8초 동안 커지고, 세트 마지막 곡은 끝나기 8초 전부터 작아져요.</li>
+<li>곡이 넘어갈 때는 앞 곡이 10초 동안 잦아들고, 4초 뒤 새 곡이 12초 동안 커져요(쿨다운은 20초).</li>
+<li>1번 환영은 계속 반복돼요. 인사를 시작할 때 "인사 시작"을 누르면 5초 동안 20%로 줄어요.</li>
+<li>2번 웜업, 3번 수리야는 곡이 끝나면 같은 곡을 한 번 더 이어서 틀어요.</li>
+<li>소리 − / + 는 10%씩 바뀌고, 세트마다 이 기기에 기억돼요.</li>
+<li>재생 바를 끌어 놓으면 곡 안에서 위치를 옮길 수 있어요.</li>
+</ul></details><p class="ver">연습 페이지 버전 12/18 01:15</p>
 </main>
 <div id="pw"><div id="yt"></div><div id="yt2"></div></div>
 <script>

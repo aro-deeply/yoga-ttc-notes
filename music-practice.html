@@ -38,6 +38,11 @@ h1{font-size:26px;margin:0 0 4px}
 #pr button{font:700 17px Pretendard,sans-serif;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:#2f6b9a;color:#fff}
 #pr button.on{background:#f5c84c;color:#14171c}
 #pw2{font-size:18px}#pw2 b{color:#f5c84c}#pc{color:#c6d6e4;font-size:15px}
+#who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#who span{color:#a9c4dc;font-size:15px;margin-right:4px}
+#who a{font:700 17px Pretendard,sans-serif;text-decoration:none;color:#fff;background:#24455f;border:2px solid #2f6b9a;border-radius:10px;padding:8px 16px}
+#who a.on{background:#f5c84c;border-color:#f5c84c;color:#14171c}
+#route{color:#e6eef5;font-size:16px;margin:-4px 0 10px}
 #ph{margin-top:6px;color:#a9c4dc;font-size:14px;min-height:20px}
 .note{color:#8b95a1;font-size:14px;margin-top:18px}
 #err{display:none;background:#5a1f1f;border-radius:10px;padding:12px 16px;margin-bottom:14px}
@@ -47,6 +52,8 @@ h1{font-size:26px;margin:0 0 4px}
 <h1 id="ttl">요가 TTC 실기시험 · 3조 음악</h1>
 <p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요.</p>
 <div id="pr">
+<div id="who"></div>
+<div id="route"></div>
 <div class="pt"><b>연습용 · 혼자 연습할 때</b><span>스페이스바 = 다음 번호 바로 누르기 (항상 우선)</span></div>
 <div class="pb"><button id="lis">🎙 듣기 모드 켜기</button><button id="nxb">다음 번호 누르기 ▶</button></div>
 <div id="pw2">다음: <b id="pn">1 환영</b> <span id="pc"></span></div>
@@ -75,8 +82,28 @@ const TEAMS={
  ]}
 };
 const TK=new URLSearchParams(location.search).get("team")||"3",TEAM=TEAMS[TK]||null;
-// 연습용: ARO 혼자 설명세트부터 연습하므로 4번(설명세트)~7번만 씀. 번호는 실기 페이지와 같게 OFF만큼 더해 보여 줌
-const OFF=3,PL=TEAM?TEAM.pl:"",SETS=TEAM?TEAM.sets.slice(OFF).map((x,i)=>({...x,w:"",c:i===0?"처음에 직접 누르기":x.c})):[];
+// 연습용: 각자 조 순서표에서 맡은 구간만 이어서 연습(남의 구간은 건너뜀). 주소 끝 &who=A|B|C 로 고름(없으면 C)
+// from~to-1 = 쓰는 실기 세트(0부터). 첫 세트는 직접 누르고, 그다음은 cue(신호)로 듣기 모드가 자동으로 넘김
+// 신호는 세부큐잉(매번 달라짐)이 아니라 자세 이름처럼 고정된 말로 잡음. 단계 [[같은 뜻으로 받을 말들], 몇 번째에, 다시 세기까지 기다릴 ms]
+const W3=[["전사세번째","비라바드라아사나3","전사3"],1],UD=[["업독","업도그"],1],DD=[["견상"],1];
+const WHO={
+ A:{n:"A 보민",from:0,to:5,route:"내 구간 1~5번 → 11~12번. 5번 끝나고 11번으로 건너뛸 때 음악은 그대로 둬요.",cue:[
+  null,
+  {say:"센터링 끝 \"천천히 움직임으로 이어가 보겠습니다\" (못 들으면 \"현자세 기울기\")",st:[[["움직임으로이어","천천히움직임","현자세기울기"],1]]},
+  {say:"\"두 발 안쪽날은 11자로 내려놓습니다\"",st:[[["11자","십일자","안쪽날"],1]]},
+  {say:"수리야 3세트째 \"다운독\"",st:[[["다운독","다운도그","아도무카"],3,25000]]},
+  {say:"11번 끝: 전사3 → 업독 → \"견상자세\"",st:[W3,UD,DD]}]},
+ B:{n:"B 이현",from:3,to:5,route:"내 구간 6~8번 → 13번. 8번 끝 견상에서 플로우로 바뀌고 13번으로 건너뛰어요.",cue:[
+  null,
+  {say:"8번 끝: 전사3 → 업독 → \"견상자세\"",st:[W3,UD,DD]}]},
+ C:{n:"C 미화",from:3,to:7,route:"내 구간 9~10번 → 14~16번. 10번 삼각자세 카운트가 끝나면 플로우로 바뀌고 14번으로 건너뛰어요.",cue:[
+  null,
+  {say:"10번 끝: 삼각자세 카운트 \"하나\"",st:[[["삼각","트리코나"],1],[["하나","세다리","다리견상"],1]]},
+  {say:"14번 끝: 전사3 → 업독 → \"견상자세\"",st:[W3,UD,DD]},
+  {say:"16번 \"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",st:[[["두발풀어","두손두발","편안히내려"],1]]}]}
+};
+const WK=(new URLSearchParams(location.search).get("who")||"C").toUpperCase(),ME=WHO[WK]||WHO.C,CUE=ME.cue;
+const OFF=ME.from,PL=TEAM?TEAM.pl:"",SETS=TEAM?TEAM.sets.slice(ME.from,ME.to).map((x,i)=>({...x,w:"",c:i===0?"처음에 직접 누르기":CUE[i].say})):[];
 const FIN=8000,XF=10000,FOUT=8000,$=i=>document.getElementById(i);
 // 플레이어 두 개(A/B)를 번갈아 씀. 곡 끝 XF(10초) 전부터 다음 곡으로 넘김 시작
 let P=[null,null],act=0,ids=[],ready=false,okN=0,okP=false,cur=-1,ti=0,busy=false,ended=new Set();
@@ -167,12 +194,6 @@ window.onYouTubeIframeAPIReady=()=>{
 // ===== 연습용: 듣기 모드(음성 인식)와 스페이스바 =====
 // 세트마다 "들리면 누를 말"을 단계로 적음. 각 단계 [[같은 뜻으로 받을 말들], 몇 번째에]
 // 말은 띄어쓰기 빼고 비교. 앞 단계를 채워야 다음 단계를 셈
-const CUE=[
- null,
- {say:"설명세트 왼쪽 전사3 → 업독 → \"견상자세\"",st:[[["전사세번째","비라바드라아사나3","전사3"],2],[["업독","업도그"],1],[["견상"],1]]},
- {say:"플로우 왼쪽 전사3 → 업독 → \"견상자세\"",st:[[["전사세번째","비라바드라아사나3","전사3"],2],[["업독","업도그"],1],[["견상"],1]]},
- {say:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",st:[[["두발풀어","두손두발","편안히내려"],1]]}
-];
 let nxt=0,stp=0,cnt=0,rec=null,lis=false,lastHit=0;
 function cueText(){
  if(nxt>=SETS.length){$("pn").textContent="끝";$("pc").textContent="";return}
@@ -199,7 +220,7 @@ function hear(txt){
   if(at<0)break;
   t=t.slice(at+len);
   // 같은 문장이 두 덩어리로 끊겨 들려도 두 번 세지 않게, 같은 단계는 8초 안에 한 번만 셈
-  if(st[1]>1&&Date.now()-lastHit<8000)break;
+  if(st[1]>1&&Date.now()-lastHit<(st[2]||8000))break;
   lastHit=Date.now();cnt++;
   if(cnt<st[1])break;
   stp++;cnt=0;if(stp>=c.st.length){pressSet(nxt);return}
@@ -221,9 +242,11 @@ $("lis").addEventListener("click",()=>{
 });
 $("nxb").addEventListener("click",()=>pressSet(nxt));
 addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();pressSet(nxt)}});
+$("who").innerHTML="<span>누가 연습해요?</span>"+Object.keys(WHO).map(k=>{const q=new URLSearchParams(location.search);q.set("who",k);return`<a href="?${q}" class="${WHO[k]===ME?"on":""}">${WHO[k].n}</a>`}).join("");
+$("route").textContent=ME.route;
 cueText();
 if(!TEAM){$("ttl").textContent="요가 TTC 실기시험 · 음악";err(`"${TK}" 조 설정이 없어요. 주소를 확인해 주세요. 있는 조: ${Object.keys(TEAMS).map(k=>TEAMS[k].n).join(", ")}`)}
-else{$("ttl").textContent=`요가 TTC 실기시험 · ${TEAM.n} 음악 (연습용)`;document.title=`실기 ${TEAM.n} 음악 연습용`}
+else{$("ttl").textContent=`요가 TTC 실기시험 · ${TEAM.n} 음악 (연습용)`;document.title=`실기 ${TEAM.n} 음악 연습용 (${ME.n})`}
 draw();show();
 const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.body.appendChild(s);
 }

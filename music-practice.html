@@ -175,7 +175,7 @@ const CUE=[
  {say:"플로우 왼쪽 전사3 → 업독 → \"견상자세\"",st:[[["전사세번째","비라바드라아사나3","전사3"],2],[["업독","업도그"],1],[["견상"],1]]},
  {say:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",st:[[["두발풀어","두손두발","편안히내려"],1]]}
 ];
-let nxt=0,stp=0,cnt=0,rec=null,lis=false;
+let nxt=0,stp=0,cnt=0,rec=null,lis=false,lastHit=0;
 function cueText(){
  if(nxt>=SETS.length){$("pn").textContent="끝";$("pc").textContent="";return}
  $("pn").textContent=`${nxt+1} ${SETS[nxt].k}`;
@@ -199,7 +199,10 @@ function hear(txt){
   const st=c.st[stp];let at=-1,len=0;
   for(const w of st[0]){const i=t.indexOf(w);if(i>=0&&(at<0||i<at)){at=i;len=w.length}}
   if(at<0)break;
-  cnt++;t=t.slice(at+len);
+  t=t.slice(at+len);
+  // 같은 문장이 두 덩어리로 끊겨 들려도 두 번 세지 않게, 같은 단계는 8초 안에 한 번만 셈
+  if(st[1]>1&&Date.now()-lastHit<8000)break;
+  lastHit=Date.now();cnt++;
   if(cnt<st[1])break;
   stp++;cnt=0;if(stp>=c.st.length){pressSet(nxt);return}
  }

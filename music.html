@@ -36,12 +36,12 @@ h1{font-size:26px;margin:0 0 4px}
 </style></head><body>
 <main>
 <h1>요가 TTC 실기시험 · 3조 음악</h1>
-<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 10초 동안 겹쳐 넘어가고, 세트가 끝나면 멈춰요.</p>
+<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요.</p>
 <div id="err"></div>
 <div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
 <button id="stop" disabled>천천히 멈추기</button></div>
 <div id="sets"></div>
-<p class="note">시작할 때 5초 동안 소리가 커지고, 세트 마지막 곡은 끝 8초 전부터 작아져요. 재생 중 다른 번호를 누르면 두 곡이 10초 동안 겹치며 그 세트로 넘어가요. "천천히 멈추기"는 8초 동안 줄어들어요. 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
+<p class="note">시작할 때 5초 동안 소리가 커지고, 세트 마지막 곡은 끝 8초 전부터 작아져요. 곡이 넘어갈 때(세트 안, 다른 번호 누를 때 모두)는 앞 곡이 10초 동안 잦아들고, 4초 뒤부터 새 곡이 6초 동안 커져요. "천천히 멈추기"는 8초 동안 줄어들어요. 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
 </main>
 <div id="pw"><div id="yt"></div><div id="yt2"></div></div>
 <script>
@@ -58,7 +58,7 @@ const SETS=[
  {k:"사바아사나",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
 ];
 const FIN=5000,XF=10000,FOUT=8000,$=i=>document.getElementById(i);
-// 플레이어 두 개(A/B)를 번갈아 써서 세트 안 곡을 XF(8초) 동안 겹쳐 넘김
+// 플레이어 두 개(A/B)를 번갈아 씀. 곡 끝 XF(10초) 전부터 다음 곡으로 넘김 시작
 let P=[null,null],act=0,ids=[],ready=false,okN=0,cur=-1,ti=0,busy=false,ended=new Set();
 const vol=[0,0],fd=[null,null],sk=$("seek");let drag=false;
 // 재생 바: 끌어서 놓으면 그 위치로 이동. 겹쳐 넘어가는 중(busy)에는 잠금
@@ -70,34 +70,37 @@ function draw(){
 }
 function ramp(k,to,ms,done){
  clearInterval(fd[k]);const from=vol[k],st=Date.now();
- // 직선 대신 등전력 곡선: 커질 땐 sin, 작아질 땐 cos 모양이라 겹칠 때 소리 크기가 덜 출렁임
- fd[k]=setInterval(()=>{const r=Math.min(1,(Date.now()-st)/ms),q=to>from?Math.sin(r*Math.PI/2):1-Math.cos(r*Math.PI/2);vol[k]=from+(to-from)*q;try{P[k].setVolume(Math.round(vol[k]))}catch(e){}if(r>=1){clearInterval(fd[k]);fd[k]=null;done&&done()}},40);
+ // 귀에 고르게 들리도록 데시벨(로그) 단위로 일정하게 줄이고 키움: 0~-45dB 사이를 직선으로 움직이고 마지막에 0
+ const db=v=>v<=0?-45:Math.max(-45,20*Math.log10(v/100)),a=db(from),b=db(to);
+ fd[k]=setInterval(()=>{const r=Math.min(1,(Date.now()-st)/ms),x=a+(b-a)*r;vol[k]=r>=1?to:(x<=-45?0:100*Math.pow(10,x/20));try{P[k].setVolume(Math.round(vol[k]))}catch(e){}if(r>=1){clearInterval(fd[k]);fd[k]=null;done&&done()}},40);
 }
 function idOf(i,j){return ids[SETS[i].t[j][2]]}
 // 점검용: 주소 끝에 #test 를 붙이면 세트 첫 곡을 끝나기 20초 전부터 틀어 크로스페이드를 바로 들어 볼 수 있음
 const TEST=location.hash==="#test";
-function play(k,id,ms){vol[k]=0;P[k].setVolume(0);P[k].unMute();P[k].loadVideoById(id);ramp(k,100,ms);if(TEST&&ti===0){const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true)}},300);setTimeout(()=>clearInterval(w),8000)}}
-function halt(k){clearInterval(fd[k]);fd[k]=null;vol[k]=0;try{P[k].setVolume(0);P[k].pauseVideo()}catch(e){}}
+const pt=[null,null];
+// delay가 있으면 곡을 준비만 해 두었다가 delay 뒤에 처음부터 작게 시작
+function play(k,id,ms,delay){vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,100,ms)},delay);return}P[k].loadVideoById(id);ramp(k,100,ms);if(TEST&&ti===0){const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true)}},300);setTimeout(()=>clearInterval(w),8000)}}
+function halt(k){clearTimeout(pt[k]);pt[k]=null;clearInterval(fd[k]);fd[k]=null;vol[k]=0;try{P[k].setVolume(0);P[k].pauseVideo()}catch(e){}}
 function start(i){
  const id=idOf(i,0);
  if(!id){err("플레이리스트를 아직 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.");return}
  halt(1-act);cur=i;ti=0;busy=false;play(act,id,FIN);
  $("stop").disabled=false;$("err").style.display="none";show();draw();
 }
-// 재생 중 다른 세트로: 앞 곡은 줄고 새 곡은 동시에 커지며 SX(5초) 동안 겹침
-const SX=10000;
+// 곡 넘김(세트 안·세트 사이 같음): 앞 곡은 OUT(10초) 동안 잦아들고, 새 곡은 LAG(4초) 뒤 처음부터 IN(6초) 동안 커짐. 두 곡이 함께 크게 들리는 구간이 없게 함
+const OUT=10000,LAG=4000,IN=6000;
 function switchSet(i){
  const id=idOf(i,0);if(!id)return;
  busy=true;const o=act,nx=1-act;halt(nx);
- cur=i;ti=0;act=nx;play(nx,id,SX);
- ramp(o,0,SX,()=>{halt(o);busy=false});
+ cur=i;ti=0;act=nx;play(nx,id,IN,LAG);
+ ramp(o,0,OUT,()=>{halt(o);busy=false});
  $("stop").disabled=false;$("err").style.display="none";show();draw();
 }
 function cross(){
  const nx=1-act,id=idOf(cur,ti+1),old=act;
  if(!id){finish();return}
- ti++;act=nx;play(nx,id,XF);
- ramp(old,0,XF,()=>{halt(old);busy=false});
+ ti++;act=nx;play(nx,id,IN,LAG);
+ ramp(old,0,OUT,()=>{halt(old);busy=false});
  draw();
 }
 function err(t){$("err").style.display="block";$("err").textContent=t}

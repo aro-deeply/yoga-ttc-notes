@@ -51,7 +51,7 @@ h1{font-size:26px;margin:0 0 4px}
 </style></head><body>
 <main>
 <h1 id="ttl">요가 TTC 실기시험 · 3조 음악</h1>
-<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요. <span style="color:#6f7a86">(연습 페이지 버전 12/17 21:45)</span></p>
+<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요. <span style="color:#6f7a86">(연습 페이지 버전 12/17 22:15)</span></p>
 <div id="pr">
 <div id="who"></div>
 <div id="route"></div>
@@ -81,8 +81,8 @@ const TEAMS={
   {k:"수리야나마스카라",c:"\"두 발 안쪽날은 11자로 내려놓습니다\"",w:"C 미화",rp:2,cut:20,t:[["Sekar","Jalan Jalan",2]]},
   {k:"설명세트",c:"수리야 3세트 \"엉덩이 뒤로 위로 보내 아도무카스바아사나, 다운독\"",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
   {k:"플로우",c:"설명세트 왼쪽 끝, 빈야사 후 \"내쉬며 견상자세\"",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
-  {k:"쿨다운",c:"플로우 왼쪽 끝, 빈야사 후 \"내쉬며 견상\"",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
-  {k:"사바아사나",c:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
+  {k:"쿨다운",lv:70,in:20000,c:"플로우 왼쪽 끝, 빈야사 후 \"내쉬며 견상\"",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
+  {k:"사바아사나",lv:60,c:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
  ]}
 };
 const TK=new URLSearchParams(location.search).get("team")||"3",TEAM=TEAMS[TK]||null;
@@ -154,7 +154,7 @@ const pt=[null,null];
 function play(k,id,ms,delay){if(pre===k)pre=-1;vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,LV(),ms)},delay);return}P[k].loadVideoById(id);if(!TEST){ramp(k,LV(),ms);return}
  // #test: 소리 없이 곡 끝 20초 전으로 먼저 옮긴 뒤에 커지게 함(옮기는 소리가 안 들리게)
  const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20-(SETS[cur]&&SETS[cur].rp>1?SETS[cur].cut||0:0),true);setTimeout(()=>ramp(k,LV(),ms),600)}},200);setTimeout(()=>clearInterval(w),8000)}
-// 세트마다 소리 크기(lv, 없으면 100). 환영은 인사·센터링 동안 아주 작게 깔리도록 20
+// 세트마다 소리 크기(lv, 없으면 100). 환영은 인사·센터링 동안 아주 작게 깔리도록 20, 쿨다운 70, 사바아사나 60
 const LV=()=>cur>=0&&SETS[cur]&&SETS[cur].lv||100;
 function halt(k){if(pre===k)pre=-1;clearTimeout(pt[k]);pt[k]=null;clearInterval(fd[k]);fd[k]=null;vol[k]=0;try{P[k].setVolume(0);P[k].pauseVideo()}catch(e){}}
 function start(i){
@@ -165,10 +165,12 @@ function start(i){
 }
 // 곡 넘김(세트 안·세트 사이 같음): 앞 곡은 OUT(10초) 동안 잦아들고, 새 곡은 LAG(4초) 뒤 처음부터 IN(12초) 동안 커짐. 두 곡이 함께 크게 들리는 구간이 없게 함
 const OUT=10000,LAG=4000,IN=12000;
+// in: 그 세트만 새 곡이 더 천천히 커지게(밀리초). 쿨다운 20초
+const SIN=()=>cur>=0&&SETS[cur]&&SETS[cur].in||IN;
 function switchSet(i){
  const id=idOf(i,0);if(!id)return;
  busy=true;const o=act,nx=1-act;halt(nx);
- cur=i;ti=0;rc=0;act=nx;play(nx,id,IN,LAG);
+ cur=i;ti=0;rc=0;act=nx;play(nx,id,SIN(),LAG);
  ramp(o,0,OUT,()=>{halt(o);busy=false});
  $("stop").disabled=false;$("err").style.display="none";show();draw();
 }
@@ -194,7 +196,7 @@ function cross(){
  // lp(반복) 세트는 마지막 곡 다음에 첫 곡으로 다시 이어짐
  const nj=ti+1<SETS[cur].t.length?ti+1:0,nx=1-act,id=idOf(cur,nj),old=act;
  if(!id){finish();return}
- ti=nj;act=nx;play(nx,id,IN,LAG);
+ ti=nj;act=nx;play(nx,id,SIN(),LAG);
  ramp(old,0,OUT,()=>{halt(old);busy=false});
  draw();
 }

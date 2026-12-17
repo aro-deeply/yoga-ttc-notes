@@ -51,7 +51,7 @@ h1{font-size:26px;margin:0 0 4px}
 </style></head><body>
 <main>
 <h1 id="ttl">요가 TTC 실기시험 · 3조 음악</h1>
-<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요. <span style="color:#6f7a86">(연습 페이지 버전 12/17 21:20)</span></p>
+<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요. <span style="color:#6f7a86">(연습 페이지 버전 12/17 21:45)</span></p>
 <div id="pr">
 <div id="who"></div>
 <div id="route"></div>
@@ -60,6 +60,7 @@ h1{font-size:26px;margin:0 0 4px}
 <div id="pw2">다음: <b id="pn">1 환영</b> <span id="pc"></span></div>
 <div id="ph">들린 말: <span id="pht">(듣기 모드를 켜면 여기에 나와요)</span></div>
 </div>
+<div id="ios" style="display:none;background:#3a2f12;border:2px solid #f5c84c;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px;line-height:1.5"></div>
 <div id="err"></div>
 <div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
 <button id="stop" disabled>천천히 멈추기</button></div>
@@ -223,14 +224,29 @@ setInterval(()=>{
 $("sets").addEventListener("click",e=>{
  const b=e.target.closest(".s");if(!b||!ready)return;pressSet(+b.dataset.i);
 });
-$("stop").addEventListener("click",()=>{if(cur<0)return;busy=true;$("stop").disabled=true;let n=0;const d=()=>{if(++n===2)finish()};ramp(0,0,8000,d);ramp(1,0,8000,d)});
+// ===== 아이폰·아이패드 =====
+// 아이폰은 웹에서 소리 크기를 바꿀 수 없고(setVolume 무시), 버튼을 누른 순간이 아니면 새 플레이어를 재생하지 못할 수 있음.
+// 그래서 플레이어 하나(P[0])만 쓰고, 페이드 없이 곡을 바로 바꿈. 처음 한 번은 보이는 영상 창을 직접 눌러 재생을 열어 둠
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(IOS){
+ const go1=(i,j)=>{const id=idOf(i,j);if(!id){err("플레이리스트를 아직 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.");return false}act=0;try{P[0].unMute();P[0].setVolume(100);P[0].loadVideoById(id);P[0].playVideo()}catch(e){}return true};
+ start=i=>{if(!go1(i,0))return;cur=i;ti=0;rc=0;busy=false;$("stop").disabled=false;$("err").style.display="none";show();draw()};
+ switchSet=i=>{start(i)};
+ cross=()=>{const nj=ti+1<SETS[cur].t.length?ti+1:0;if(!go1(cur,nj)){finish();return}ti=nj;busy=false;draw()};
+ again=()=>{if(!go1(cur,0)){finish();return}rc++;ti=0;busy=false;draw()};
+ preload=()=>{};
+ $("ios").style.display="block";
+ $("ios").innerHTML="<b>아이폰·아이패드에서는 이렇게 달라요</b><br>• 소리가 천천히 커지고 작아지는 효과가 없어요. 곡이 바로 바뀌고, 환영 곡도 작게 안 나와요(폰 볼륨으로 조절).<br>• 처음 한 번은 아래 작은 영상 창의 ▶를 직접 눌러 주세요. 그다음부터 번호 버튼이 돼요.<br>• 음성 자동 넘김은 <b>사파리</b>에서만 되고, 설정 › Siri에서 Siri를 켜야 해요. 잘 안 되면 번호를 직접 누르세요.<br>• 가장 잘 되는 건 노트북 크롬이에요.";
+ const pw=$("pw");pw.style.cssText="position:static;width:auto;height:auto;opacity:1;pointer-events:auto;margin:0 auto 20px;max-width:1100px;padding:0 20px";$("yt2").style.display="none";
+}
+$("stop").addEventListener("click",()=>{if(cur<0)return;if(IOS){finish();return}busy=true;$("stop").disabled=true;let n=0;const d=()=>{if(++n===2)finish()};ramp(0,0,8000,d);ramp(1,0,8000,d)});
 function onErr(k,e){if(k!==act||cur<0)return;const x=SETS[cur].t[ti][0];err(`"${x}" 재생 오류(코드 ${e.data}). 유튜브에서 다른 사이트 재생이 막힌 곡일 수 있어요.`);if(ti+1<SETS[cur].t.length){busy=true;setTimeout(cross,1000)}else finish()}
 function onState(k,e){
  // 미리 불러 둔 플레이어는 재생이 시작되면 바로 멈추고 처음으로 되돌려 둠(소리 없음)
  if(k===pre&&k!==act&&e.data===1){try{P[k].pauseVideo();P[k].seekTo(0,true)}catch(x){}return}
  if(e.data===0&&k===act&&cur>=0&&!busy){busy=true;if(lastT()&&!lastPass())again();else if(!lastT()||SETS[cur].lp)cross();else finish()}}
 window.onYouTubeIframeAPIReady=()=>{
- P[0]=new YT.Player("yt",{width:200,height:120,playerVars:PL?{playsinline:1,controls:0,rel:0,listType:"playlist",list:PL}:{playsinline:1,controls:0,rel:0},
+ P[0]=new YT.Player("yt",{width:IOS?320:200,height:IOS?180:120,playerVars:PL?{playsinline:1,controls:IOS?1:0,rel:0,listType:"playlist",list:PL}:{playsinline:1,controls:IOS?1:0,rel:0},
   events:{onReady:()=>{
     if(!PL){okP=true;if(++okN===2)ready=true;show();return}
     let n=0;const w=setInterval(()=>{n++;const l=P[0].getPlaylist&&P[0].getPlaylist();
@@ -300,7 +316,7 @@ function hear(txt){
 }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 $("lis").addEventListener("click",()=>{
- if(!SR){err("이 브라우저는 음성 인식을 지원하지 않아요. 크롬에서 열어 주세요.");return}
+ if(!SR){err(IOS?"이 브라우저에서는 음성 인식이 안 돼요. 아이폰은 사파리에서 열고, 설정 › Siri에서 Siri를 켜 주세요.":"이 브라우저는 음성 인식을 지원하지 않아요. 크롬에서 열어 주세요.");return}
  lis=!lis;$("lis").classList.toggle("on",lis);$("lis").textContent=lis?"🎙 듣는 중 (끄기)":"🎙 듣기 모드 켜기";
  if(lis){
   rec=new SR();rec.lang="ko-KR";rec.continuous=true;rec.interimResults=true;

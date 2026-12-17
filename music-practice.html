@@ -75,7 +75,8 @@ const TEAMS={
  ]}
 };
 const TK=new URLSearchParams(location.search).get("team")||"3",TEAM=TEAMS[TK]||null;
-const PL=TEAM?TEAM.pl:"",SETS=TEAM?TEAM.sets:[];
+// 연습용: ARO 혼자 설명세트부터 연습하므로 4번(설명세트)~7번만 씀. 번호는 실기 페이지와 같게 OFF만큼 더해 보여 줌
+const OFF=3,PL=TEAM?TEAM.pl:"",SETS=TEAM?TEAM.sets.slice(OFF).map((x,i)=>({...x,w:"",c:i===0?"처음에 직접 누르기":x.c})):[];
 const FIN=8000,XF=10000,FOUT=8000,$=i=>document.getElementById(i);
 // 플레이어 두 개(A/B)를 번갈아 씀. 곡 끝 XF(10초) 전부터 다음 곡으로 넘김 시작
 let P=[null,null],act=0,ids=[],ready=false,okN=0,okP=false,cur=-1,ti=0,busy=false,ended=new Set();
@@ -85,7 +86,7 @@ sk.addEventListener("input",()=>{drag=true});
 sk.addEventListener("change",()=>{drag=false;if(cur<0||busy)return;try{const d=P[act].getDuration();if(d>0)P[act].seekTo(Math.min(d-1,d*sk.value/1000),true)}catch(e){}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 function draw(){
- $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><div class="h"><span class="n">${i+1}</span><span class="k">${esc(s.k)}</span><span class="w">누름: ${esc(s.w)}</span></div>${s.c?`<div class="c">▸ ${esc(s.c)}</div>`:""}<ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])} · ${esc(x[1])}</li>`).join("")}</ul></button>`).join("");
+ $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><div class="h"><span class="n">${i+1+OFF}</span><span class="k">${esc(s.k)}</span>${s.w?`<span class="w">누름: ${esc(s.w)}</span>`:""}</div>${s.c?`<div class="c">▸ ${esc(s.c)}</div>`:""}<ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])} · ${esc(x[1])}</li>`).join("")}</ul></button>`).join("");
 }
 function ramp(k,to,ms,done){
  clearInterval(fd[k]);const from=vol[k],st=Date.now();
@@ -130,7 +131,7 @@ function show(){
  if(cur<0){$("nt").textContent=ready?"대기 중":"불러오는 중…";$("ns").textContent=ready?"재생할 세트 번호를 누르세요":(PL?"플레이리스트를 불러오고 있어요":"플레이어를 준비하고 있어요");sk.value=0;sk.disabled=true;return}
  const s=SETS[cur];
  let d=0,c=0,tt="";try{d=P[act].getDuration()||0;c=P[act].getCurrentTime()||0;tt=P[act].getVideoData().title||""}catch(e){}
- $("nt").textContent=`${cur+1} ${s.k}`;
+ $("nt").textContent=`${cur+1+OFF} ${s.k}`;
  $("ns").textContent=`${tt||s.t[ti][0]}  (${s.t.length>1?(ti+1)+"/"+s.t.length+"곡, ":""}${d?f(c)+" / "+f(d):"불러오는 중"})`;
  if(!drag){sk.value=d?Math.round(c/d*1000):0}sk.disabled=!d||busy;
 }
@@ -168,9 +169,6 @@ window.onYouTubeIframeAPIReady=()=>{
 // 말은 띄어쓰기 빼고 비교. 앞 단계를 채워야 다음 단계를 셈
 const CUE=[
  null,
- {say:"센터링 끝 (교재에 문장이 없어 현자세 예고 멘트로 대신)",st:[[["현자세"],1]]},
- {say:"\"두 발 안쪽날은 11자로 내려놓습니다\"",st:[[["11자","십일자","열한자","일일자"],1]]},
- {say:"수리야 3세트 \"다운독\"",st:[[["다운독","다운도그"],3]]},
  {say:"설명세트 왼쪽 전사3 → 업독 → \"견상자세\"",st:[[["전사세번째","비라바드라아사나3","전사3"],2],[["업독","업도그"],1],[["견상"],1]]},
  {say:"플로우 왼쪽 전사3 → 업독 → \"견상자세\"",st:[[["전사세번째","비라바드라아사나3","전사3"],2],[["업독","업도그"],1],[["견상"],1]]},
  {say:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",st:[[["두발풀어","두손두발","편안히내려"],1]]}
@@ -178,9 +176,9 @@ const CUE=[
 let nxt=0,stp=0,cnt=0,rec=null,lis=false,lastHit=0;
 function cueText(){
  if(nxt>=SETS.length){$("pn").textContent="끝";$("pc").textContent="";return}
- $("pn").textContent=`${nxt+1} ${SETS[nxt].k}`;
+ $("pn").textContent=`${nxt+1+OFF} ${SETS[nxt].k}`;
  const c=CUE[nxt];
- if(!c){$("pc").textContent="· 신호 없음, 스페이스바로 누르기";return}
+ if(!c){$("pc").textContent="· 처음은 직접 누르기(버튼이나 스페이스바)";return}
  const st=c.st.map((x,j)=>{const t=`"${x[0][0]}"${x[1]>1?` ${x[1]}번째`:""}`;return j<stp?`✓${t}`:j===stp?`[${t}${x[1]>1?` ${cnt}/${x[1]}`:""}]`:t}).join(" → ");
  $("pc").textContent=`· 신호: ${c.say}  ${lis?st:""}`;
 }

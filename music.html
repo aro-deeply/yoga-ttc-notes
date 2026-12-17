@@ -42,7 +42,7 @@ h1{font-size:26px;margin:0 0 4px}
 <div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
 <button id="stop" disabled>천천히 멈추기</button></div>
 <div id="sets"></div>
-<p class="note">시작할 때 8초 동안 소리가 커지고, 세트 마지막 곡은 끝 8초 전부터 작아져요. 곡이 넘어갈 때(세트 안, 다른 번호 누를 때 모두)는 앞 곡이 10초 동안 잦아들고, 4초 뒤부터 새 곡이 12초 동안 천천히 커져요. "천천히 멈추기"는 8초 동안 줄어들어요. 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
+<p class="note">시작할 때 8초 동안 소리가 커지고, 세트 마지막 곡은 끝 8초 전부터 작아져요. 곡이 넘어갈 때(세트 안, 다른 번호 누를 때 모두)는 앞 곡이 10초 동안 잦아들고, 4초 뒤부터 새 곡이 12초 동안 천천히 커져요. "천천히 멈추기"는 8초 동안 줄어들어요. 1번 환영은 인사·센터링 동안 작은 소리로 계속 반복돼요. 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
 </main>
 <div id="pw"><div id="yt"></div><div id="yt2"></div></div>
 <script>
@@ -51,8 +51,8 @@ h1{font-size:26px;margin:0 0 4px}
 // 곡의 세 번째 값: 숫자 = 그 조 유튜브 플레이리스트(pl) 안 순서(0부터), 글자 = 유튜브 영상 ID(플레이리스트 없이 바로 재생)
 const TEAMS={
  "3":{n:"3조",pl:"PLSb3KPqKsSVU",sets:[
-  {k:"환영",c:"수련생 들어오기 전에 미리 틀어 두기",w:"C 미화",t:[["Okinawa","92914",0]]},
-  {k:"웜업",c:"A 민 센터링 마지막 말",w:"C 미화",t:[["Offering","Parijat",1]]},
+  {k:"환영",c:"수련생 들어오기 전에 미리 틀어 두기",w:"C 미화",lv:20,lp:true,t:[["Okinawa","92914",0]]},
+  {k:"웜업",c:"\"현자세 기울기로 들어갑니다\"",w:"C 미화",t:[["Offering","Parijat",1]]},
   {k:"수리야나마스카라",c:"\"두 발 안쪽날은 11자로 내려놓습니다\"",w:"C 미화",t:[["Sekar","Jalan Jalan",2]]},
   {k:"설명세트",c:"수리야 3세트 \"엉덩이 뒤로 위로 보내 아도무카스바아사나, 다운독\"",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
   {k:"플로우",c:"설명세트 왼쪽 끝, 빈야사 후 \"내쉬며 견상자세\"",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
@@ -84,9 +84,11 @@ function idOf(i,j){const v=SETS[i].t[j][2];return typeof v==="number"?ids[v]:v}
 const TEST=location.hash==="#test";
 const pt=[null,null];
 // delay가 있으면 곡을 준비만 해 두었다가 delay 뒤에 처음부터 작게 시작
-function play(k,id,ms,delay){vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,100,ms)},delay);return}P[k].loadVideoById(id);if(!TEST){ramp(k,100,ms);return}
+function play(k,id,ms,delay){vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,LV(),ms)},delay);return}P[k].loadVideoById(id);if(!TEST){ramp(k,LV(),ms);return}
  // #test: 소리 없이 곡 끝 20초 전으로 먼저 옮긴 뒤에 커지게 함(옮기는 소리가 안 들리게)
- const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true);setTimeout(()=>ramp(k,100,ms),600)}},200);setTimeout(()=>clearInterval(w),8000)}
+ const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true);setTimeout(()=>ramp(k,LV(),ms),600)}},200);setTimeout(()=>clearInterval(w),8000)}
+// 세트마다 소리 크기(lv, 없으면 100). 환영은 인사·센터링 동안 아주 작게 깔리도록 20
+const LV=()=>cur>=0&&SETS[cur]&&SETS[cur].lv||100;
 function halt(k){clearTimeout(pt[k]);pt[k]=null;clearInterval(fd[k]);fd[k]=null;vol[k]=0;try{P[k].setVolume(0);P[k].pauseVideo()}catch(e){}}
 function start(i){
  const id=idOf(i,0);
@@ -104,9 +106,10 @@ function switchSet(i){
  $("stop").disabled=false;$("err").style.display="none";show();draw();
 }
 function cross(){
- const nx=1-act,id=idOf(cur,ti+1),old=act;
+ // lp(반복) 세트는 마지막 곡 다음에 첫 곡으로 다시 이어짐
+ const nj=ti+1<SETS[cur].t.length?ti+1:0,nx=1-act,id=idOf(cur,nj),old=act;
  if(!id){finish();return}
- ti++;act=nx;play(nx,id,IN,LAG);
+ ti=nj;act=nx;play(nx,id,IN,LAG);
  ramp(old,0,OUT,()=>{halt(old);busy=false});
  draw();
 }
@@ -128,7 +131,7 @@ setInterval(()=>{
  if(!ready)return;show();if(cur<0||busy)return;
  let d=0,c=0;try{d=P[act].getDuration();c=P[act].getCurrentTime()}catch(e){}
  if(!(d>0&&c>0))return;
- const left=(d-c)*1000,more=ti+1<SETS[cur].t.length;
+ const left=(d-c)*1000,more=ti+1<SETS[cur].t.length||!!SETS[cur].lp;
  if(more&&left<XF){busy=true;cross()}
  else if(!more&&left<FOUT){busy=true;ramp(act,0,Math.max(500,left-300),finish)}
 },250);
@@ -138,7 +141,7 @@ $("sets").addEventListener("click",e=>{
 });
 $("stop").addEventListener("click",()=>{if(cur<0)return;busy=true;$("stop").disabled=true;let n=0;const d=()=>{if(++n===2)finish()};ramp(0,0,8000,d);ramp(1,0,8000,d)});
 function onErr(k,e){if(k!==act||cur<0)return;const x=SETS[cur].t[ti][0];err(`"${x}" 재생 오류(코드 ${e.data}). 유튜브에서 다른 사이트 재생이 막힌 곡일 수 있어요.`);if(ti+1<SETS[cur].t.length){busy=true;setTimeout(cross,1000)}else finish()}
-function onState(k,e){if(e.data===0&&k===act&&cur>=0&&!busy){busy=true;if(ti+1<SETS[cur].t.length)cross();else finish()}}
+function onState(k,e){if(e.data===0&&k===act&&cur>=0&&!busy){busy=true;if(ti+1<SETS[cur].t.length||SETS[cur].lp)cross();else finish()}}
 window.onYouTubeIframeAPIReady=()=>{
  P[0]=new YT.Player("yt",{width:200,height:120,playerVars:PL?{playsinline:1,controls:0,rel:0,listType:"playlist",list:PL}:{playsinline:1,controls:0,rel:0},
   events:{onReady:()=>{

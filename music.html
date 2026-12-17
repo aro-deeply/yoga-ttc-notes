@@ -14,8 +14,8 @@ h1{font-size:26px;margin:0 0 4px}
 #now .t{flex:1 1 300px}
 #now b{font-size:24px;display:block}
 #now span{color:#b9c2cc}
-#bar{height:8px;background:#2d3642;border-radius:4px;margin-top:10px;overflow:hidden}
-#bar i{display:block;height:100%;width:0;background:#f5c84c}
+#seek{width:100%;margin-top:12px;height:28px;accent-color:#f5c84c;cursor:pointer}
+#seek:disabled{opacity:.35;cursor:default}
 #stop{font:700 20px Pretendard,sans-serif;background:#e2574c;color:#fff;border:0;border-radius:12px;padding:16px 26px;cursor:pointer}
 #stop:disabled{opacity:.35;cursor:default}
 #sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -36,10 +36,10 @@ h1{font-size:26px;margin:0 0 4px}
 <h1>요가 TTC 실기시험 · 3조 음악</h1>
 <p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 같은 세트 안 곡은 8초 동안 겹치며 자연스럽게 넘어가고, 세트가 끝나면 스스로 멈춰요.</p>
 <div id="err"></div>
-<div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><div id="bar"><i id="bi"></i></div></div>
+<div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
 <button id="stop" disabled>천천히 멈추기</button></div>
 <div id="sets"></div>
-<p class="note">시작할 때 3초 동안 소리가 커지고, 세트 마지막 곡은 끝 6초 전부터 작아져요. 재생 중 다른 번호를 누르면 지금 곡을 줄이고 그 세트로 넘어가요.</p>
+<p class="note">시작할 때 3초 동안 소리가 커지고, 세트 마지막 곡은 끝 6초 전부터 작아져요. 재생 중 다른 번호를 누르면 지금 곡을 줄이고 그 세트로 넘어가요. 노란 재생 바를 끌어 놓으면 곡 안에서 원하는 위치로 옮길 수 있어요.</p>
 </main>
 <div id="pw"><div id="yt"></div><div id="yt2"></div></div>
 <script>
@@ -58,7 +58,10 @@ const SETS=[
 const FIN=3000,XF=8000,FOUT=6000,$=i=>document.getElementById(i);
 // 플레이어 두 개(A/B)를 번갈아 써서 세트 안 곡을 XF(8초) 동안 겹쳐 넘김
 let P=[null,null],act=0,ids=[],ready=false,okN=0,cur=-1,ti=0,busy=false,ended=new Set();
-const vol=[0,0],fd=[null,null];
+const vol=[0,0],fd=[null,null],sk=$("seek");let drag=false;
+// 재생 바: 끌어서 놓으면 그 위치로 이동. 겹쳐 넘어가는 중(busy)에는 잠금
+sk.addEventListener("input",()=>{drag=true});
+sk.addEventListener("change",()=>{drag=false;if(cur<0||busy)return;try{const d=P[act].getDuration();if(d>0)P[act].seekTo(Math.min(d-1,d*sk.value/1000),true)}catch(e){}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 function draw(){
  $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><span class="n">${i+1}</span><span class="k">${esc(s.k)}</span><ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])} · ${esc(x[1])}</li>`).join("")}</ul></button>`).join("");
@@ -88,12 +91,12 @@ function cross(){
 function err(t){$("err").style.display="block";$("err").textContent=t}
 const f=v=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
 function show(){
- if(cur<0){$("nt").textContent=ready?"대기 중":"불러오는 중…";$("ns").textContent=ready?"재생할 세트 번호를 누르세요":"플레이리스트를 불러오고 있어요";$("bi").style.width="0";return}
+ if(cur<0){$("nt").textContent=ready?"대기 중":"불러오는 중…";$("ns").textContent=ready?"재생할 세트 번호를 누르세요":"플레이리스트를 불러오고 있어요";sk.value=0;sk.disabled=true;return}
  const s=SETS[cur];
  let d=0,c=0,tt="";try{d=P[act].getDuration()||0;c=P[act].getCurrentTime()||0;tt=P[act].getVideoData().title||""}catch(e){}
  $("nt").textContent=`${cur+1} ${s.k}`;
  $("ns").textContent=`${tt||s.t[ti][0]}  (${s.t.length>1?(ti+1)+"/"+s.t.length+"곡, ":""}${d?f(c)+" / "+f(d):"불러오는 중"})`;
- $("bi").style.width=d?(c/d*100)+"%":"0";
+ if(!drag){sk.value=d?Math.round(c/d*1000):0}sk.disabled=!d||busy;
 }
 function finish(){
  halt(0);halt(1);

@@ -23,8 +23,10 @@ h1{font-size:26px;margin:0 0 4px}
 .s:hover{border-color:#5b6b7d}
 .s.on{border-color:#f5c84c;background:#2e2a1c}
 .s.done{opacity:.55}
-.s .n{font-size:30px;font-weight:800;color:#f5c84c;margin-right:10px}
-.s .k{font-size:24px;font-weight:800}
+.s .n{font-size:30px;font-weight:800;color:#f5c84c}
+.s .k{font-size:22px;font-weight:800;white-space:nowrap}
+.s .h{display:flex;align-items:center;gap:8px}
+.s .w{margin-left:auto;flex:none;font-size:14px;font-weight:700;color:#14171c;background:#f5c84c;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .s ul{margin:8px 0 0;padding:0;list-style:none;color:#c6cdd5;font-size:15px}
 .s li.p{color:#fff;font-weight:700}
 .s li.p::before{content:"▶ ";color:#f5c84c}
@@ -34,7 +36,7 @@ h1{font-size:26px;margin:0 0 4px}
 </style></head><body>
 <main>
 <h1>요가 TTC 실기시험 · 3조 음악</h1>
-<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 같은 세트 안 곡은 8초 동안 겹치며 자연스럽게 넘어가고, 세트가 끝나면 스스로 멈춰요.</p>
+<p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 8초 동안 겹쳐 넘어가고, 세트가 끝나면 멈춰요.</p>
 <div id="err"></div>
 <div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
 <button id="stop" disabled>천천히 멈추기</button></div>
@@ -47,13 +49,13 @@ h1{font-size:26px;margin:0 0 4px}
 const PL="PLSb3KPqKsSVU";
 // 플레이리스트 안 순서(0부터). 플레이리스트 위쪽 10곡 순서를 바꾸면 이 번호도 바꿔야 함
 const SETS=[
- {k:"환영",t:[["Okinawa","92914",0]]},
- {k:"웜업",t:[["Offering","Parijat",1]]},
- {k:"수리야나마스카라",t:[["Sekar","Jalan Jalan",2]]},
- {k:"설명세트",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
- {k:"플로우",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
- {k:"쿨다운",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
- {k:"사바아사나",t:[["Journey to Peace","Liquid Mind",9]]}
+ {k:"환영",w:"C 미화",t:[["Okinawa","92914",0]]},
+ {k:"웜업",w:"C 미화",t:[["Offering","Parijat",1]]},
+ {k:"수리야나마스카라",w:"C 미화",t:[["Sekar","Jalan Jalan",2]]},
+ {k:"설명세트",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
+ {k:"플로우",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
+ {k:"쿨다운",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
+ {k:"사바아사나",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
 ];
 const FIN=3000,XF=8000,FOUT=6000,$=i=>document.getElementById(i);
 // 플레이어 두 개(A/B)를 번갈아 써서 세트 안 곡을 XF(8초) 동안 겹쳐 넘김
@@ -64,7 +66,7 @@ sk.addEventListener("input",()=>{drag=true});
 sk.addEventListener("change",()=>{drag=false;if(cur<0||busy)return;try{const d=P[act].getDuration();if(d>0)P[act].seekTo(Math.min(d-1,d*sk.value/1000),true)}catch(e){}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 function draw(){
- $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><span class="n">${i+1}</span><span class="k">${esc(s.k)}</span><ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])} · ${esc(x[1])}</li>`).join("")}</ul></button>`).join("");
+ $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><div class="h"><span class="n">${i+1}</span><span class="k">${esc(s.k)}</span><span class="w">누름: ${esc(s.w)}</span></div><ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])} · ${esc(x[1])}</li>`).join("")}</ul></button>`).join("");
 }
 function ramp(k,to,ms,done){
  clearInterval(fd[k]);const from=vol[k],st=Date.now();

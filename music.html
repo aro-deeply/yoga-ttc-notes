@@ -75,11 +75,13 @@ function ramp(k,to,ms,done){
  fd[k]=setInterval(()=>{const r=Math.min(1,(Date.now()-st)/ms),x=a+(b-a)*r;vol[k]=r>=1?to:(x<=-45?0:100*Math.pow(10,x/20));try{P[k].setVolume(Math.round(vol[k]))}catch(e){}if(r>=1){clearInterval(fd[k]);fd[k]=null;done&&done()}},40);
 }
 function idOf(i,j){return ids[SETS[i].t[j][2]]}
-// 점검용: 주소 끝에 #test 를 붙이면 세트 첫 곡을 끝나기 20초 전부터 틀어 크로스페이드를 바로 들어 볼 수 있음
+// 점검용: 주소 끝에 #test 를 붙이면 세트 첫 곡(처음 누를 때)을 끝나기 20초 전부터 틀어 크로스페이드를 바로 들어 볼 수 있음
 const TEST=location.hash==="#test";
 const pt=[null,null];
 // delay가 있으면 곡을 준비만 해 두었다가 delay 뒤에 처음부터 작게 시작
-function play(k,id,ms,delay){vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,100,ms)},delay);return}P[k].loadVideoById(id);ramp(k,100,ms);if(TEST&&ti===0){const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true)}},300);setTimeout(()=>clearInterval(w),8000)}}
+function play(k,id,ms,delay){vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,100,ms)},delay);return}P[k].loadVideoById(id);if(!TEST){ramp(k,100,ms);return}
+ // #test: 소리 없이 곡 끝 20초 전으로 먼저 옮긴 뒤에 커지게 함(옮기는 소리가 안 들리게)
+ const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true);setTimeout(()=>ramp(k,100,ms),600)}},200);setTimeout(()=>clearInterval(w),8000)}
 function halt(k){clearTimeout(pt[k]);pt[k]=null;clearInterval(fd[k]);fd[k]=null;vol[k]=0;try{P[k].setVolume(0);P[k].pauseVideo()}catch(e){}}
 function start(i){
  const id=idOf(i,0);

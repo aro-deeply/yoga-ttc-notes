@@ -84,24 +84,35 @@ const TEAMS={
 const TK=new URLSearchParams(location.search).get("team")||"3",TEAM=TEAMS[TK]||null;
 // 연습용: 각자 조 순서표에서 맡은 구간만 이어서 연습(남의 구간은 건너뜀). 주소 끝 &who=A|B|C 로 고름(없으면 C)
 // from~to-1 = 쓰는 실기 세트(0부터). 첫 세트는 직접 누르고, 그다음은 cue(신호)로 듣기 모드가 자동으로 넘김
-// 신호는 세부큐잉(매번 달라짐)이 아니라 자세 이름처럼 고정된 말로 잡음. 단계 [[같은 뜻으로 받을 말들], 몇 번째에, 다시 세기까지 기다릴 ms]
-// 음성 인식이 숫자로 적는 경우("3각", "1", "전사 3번째")도 같은 말로 받음
-const W3=[["전사 세번째","비라바드라아사나3","전사3","전사셋","비라바드라3"],1],UD=[["업독","업도그"],1],DD=[["견상"],1];
+// ── 자동 넘김 신호 ──
+// 신호는 세부큐잉(매번 달라짐)이 아니라 기본 큐잉의 고정된 말(자세 이름 등)로 잡음.
+// 한 신호에 "길"(path)을 여러 개 둠. 어느 길이든 끝까지 순서대로 들리면 넘어감(앞 말을 놓쳐도 다른 길로 통과).
+// 단계 = [[같은 말로 받을 말들], 몇 번 들려야 하나(기본 1), 같은 단계를 다시 세기까지 기다릴 ms(기본 8000)]
+// 말은 발음 비슷하면 같은 말로 봄(아래 tok: 받침 무시, 된소리·거센소리 = 예사소리, ㅐ=ㅔ 등). 숫자 표기("3각", "1")는 따로 적어 받음.
+// 앞에 !가 붙은 말은 받침까지 맞아야 함(예: "업독"은 받침을 무시하면 "열어도"의 "어도"와 같아져서)
+const S=(w,n,g)=>[w,n||1,g];
+// 빈야사 마무리: 전사3 → (플랭크·차투랑가·업독 중 하나) → 견상. 빈야사 말 앞에 나오는 "견상자세"는 안 셈
+const W3=S(["전사세번째","전사3번째","전사3","전사셋","세번째자세","3번째자세","한다리균형","다리균형자세"]);
+// 빈야사 말(플랭크·차투랑가·업독 등)이 두 번 들린 뒤의 "견상"만 셈. 세부큐잉에 "플랭크처럼" 같은 말이 한 번 섞여도 일찍 안 넘어가게
+const VIN=S(["플랭크","차투랑가","투랑가","트랑가","단다아사나","!업독","!업도","!업덕","우르드바무카"]),GS=S(["견상"]);
+const ENDV=[[W3,VIN,VIN,GS],[VIN,VIN,GS]];
+// 수리야 한 바퀴 = 업독(또는 차투랑가) 다음 다운독. 세 바퀴째 다운독에서 넘어감(유지 중 "다운독"을 또 말해도 안 셈)
+const UPS=S(["!업독","!업도","!업덕","우르드바무카","차투랑가","투랑가"]),DDN=S(["다운독","다운도그","아도무카스바"]);
 const WHO={
  A:{n:"A 보민",from:0,to:5,route:"내 구간 1~5번 → 11~12번. 5번 끝나고 11번으로 건너뛸 때 음악은 그대로 둬요.",cue:[
   null,
-  {say:"\"현자세 기울기로 들어갑니다\"",st:[[["현자세기울기","현자세"],1]]},
-  {say:"\"두 발 안쪽날은 11자로 내려놓습니다\"",st:[[["11자","십일자","안쪽날"],1]]},
-  {say:"수리야 3세트째 \"아도무카스바아사나, 다운독\"",st:[[["다운독","다운도그","아도무카"],3,25000]]},
-  {say:"11번 끝: \"전사 세번째 자세\" → \"마시면서 업독\" → \"내쉬며 견상자세\"",st:[W3,UD,DD]}]},
+  {say:"\"현자세 기울기로 들어갑니다\"",paths:[[S(["현자세","자세기울기"])],[S(["소고양이","고양이자세","테이블자세"])]]},
+  {say:"\"두 발 안쪽날은 11자로 내려놓습니다\"",paths:[[S(["11자","십일자","일일자"])],[S(["수리야나마스카라","타다아사나"])]]},
+  {say:"수리야 3세트째 \"아도무카스바아사나, 다운독\"",paths:[[UPS,DDN,UPS,DDN,UPS,DDN],[S(["세다리견상","골반높이만큼","높이만큼길게"])]]},
+  {say:"11번 끝: \"전사 세번째 자세\" → \"마시면서 업독\" → \"내쉬며 견상자세\"",paths:[...ENDV,[W3,S(["세다리견상","골반높이만큼"])]]}]},
  B:{n:"B 이현",from:3,to:5,route:"내 구간 6~8번 → 13번. 8번 끝 견상에서 플로우로 바뀌고 13번으로 건너뛰어요.",cue:[
   null,
-  {say:"8번 끝: \"전사 세번째 자세\" → \"마시면서 업독\" → \"내쉬며 견상자세\"",st:[W3,UD,DD]}]},
+  {say:"8번 끝: \"전사 세번째 자세\" → \"마시면서 업독\" → \"내쉬며 견상자세\"",paths:[...ENDV,[W3,S(["파르스보타나","파르스보"])]]}]},
  C:{n:"C 미화",from:3,to:7,route:"내 구간 9~10번 → 14~16번. 10번 삼각자세 카운트가 끝나면 플로우로 바뀌고 14번으로 건너뛰어요.",cue:[
   null,
-  {say:"10번 끝: \"트리코나아사나, 삼각자세\" → 카운트 \"하나\"",st:[[["삼각","3각","트리코나","트리꼬나"],1],[["하나","1","한나","세다리","3다리","다리견상","파르스보타"],1]]},
-  {say:"14번 끝: \"전사 세번째 자세\" → \"마시면서 업독\" → \"내쉬며 견상\"",st:[W3,UD,DD]},
-  {say:"16번 \"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",st:[[["두발풀어","두손두발","편안히내려"],1]]}]}
+  {say:"10번 끝: \"트리코나아사나, 삼각자세\" → 카운트 \"하나\"",paths:[[S(["삼각","!3각","트리코나"]),S(["하나","1","세다리견상","골반높이만큼"])],[S(["역전사","리버스워리어"]),S(["세다리견상","골반높이만큼"])]]},
+  {say:"14번 끝: \"전사 세번째 자세\" → \"마시면서 업독\" → \"내쉬며 견상\"",paths:[...ENDV,[S(["아기자세"])]]},
+  {say:"16번 \"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",paths:[[S(["두손두발","두발풀어","손두발풀"]),S(["내려둡니다","편안히내려둡"])],[S(["사바아사나"])]]}]}
 };
 const WK=(new URLSearchParams(location.search).get("who")||"C").toUpperCase(),ME=WHO[WK]||WHO.C,CUE=ME.cue;
 const OFF=ME.from,PL=TEAM?TEAM.pl:"",SETS=TEAM?TEAM.sets.slice(ME.from,ME.to).map((x,i)=>({...x,w:"",c:i===0?"처음에 직접 누르기":CUE[i].say})):[];
@@ -196,38 +207,54 @@ window.onYouTubeIframeAPIReady=()=>{
   events:{onReady:()=>{if(++okN===2&&okP)ready=true;show()},onStateChange:e=>onState(1,e),onError:e=>onErr(1,e)}});
 };
 // ===== 연습용: 듣기 모드(음성 인식)와 스페이스바 =====
-// 세트마다 "들리면 누를 말"을 단계로 적음. 각 단계 [[같은 뜻으로 받을 말들], 몇 번째에]
-// 말은 띄어쓰기 빼고 비교. 앞 단계를 채워야 다음 단계를 셈
-let nxt=0,stp=0,cnt=0,rec=null,lis=false,lastHit=0;
+// 글자를 "소리 열쇠"로 바꿈: 한글 한 글자 = 첫소리 무리 + 가운뎃소리 무리(받침은 버림). 숫자·영문은 그대로, 띄어쓰기·문장부호는 버림
+const CHO="ㄱㄱㄴㄷㄷㄹㅁㅂㅂㅅㅅㅇㅈㅈㅈㄱㄷㅂㅎ",JUNG="ㅏㅔㅑㅖㅓㅔㅕㅖㅗㅘㅚㅚㅛㅜㅝㅚㅟㅠㅡㅢㅣ";
+// 받침 무리(!말 비교용): 없음/ㄱ/ㄴ/ㄹ/ㅁ/ㅂ/ㅅ/ㅇ 등 소리 나는 대표 받침으로
+const JONG=["","ㄱ","ㄱ","ㄱ","ㄴ","ㄴ","ㄴ","ㄷ","ㄹ","ㄱ","ㅁ","ㄹ","ㄹ","ㄹ","ㅂ","ㄹ","ㅁ","ㅂ","ㅄ","ㄷ","ㄷ","ㅇ","ㄷ","ㄷ","ㄱ","ㄷ","ㅂ","ㄷ"];
+// 반환: [받침 뺀 열쇠들, 받침까지 넣은 열쇠들] (같은 길이)
+function tok(str){const a=[],b=[];for(const ch of str){const c=ch.charCodeAt(0)-0xAC00;if(c>=0&&c<11172){const k=CHO[Math.floor(c/588)]+JUNG[Math.floor(c%588/28)];a.push(k);b.push(k+JONG[c%28])}else if(/[0-9a-z]/i.test(ch)){const k=ch.toLowerCase();a.push(k);b.push(k)}}return [a,b]}
+const TK2=new Map(),tkw=w=>{if(!TK2.has(w)){const st=w[0]==="!",t=tok(st?w.slice(1):w);TK2.set(w,{A:st?t[1]:t[0],st})}return TK2.get(w)};
+// 긴 말은 몇 글자 틀려도 받음: 6글자 이상 1글자, 8글자 이상 2글자까지. 짧은 말은 소리 열쇠가 다 같아야 함
+// 카운트 말은 뒤에 이 소리가 오면 세지 않음("하나의 선처럼", "하나하나", "하나 둘", "1번 더", "1호흡", "1자로"). "하나하나"의 뒤 "하나"도 안 셈
+const NOTNEXT={"하나":["ㅇㅢ","ㅎㅏ","ㄷㅜ","ㅇㅔ"],"1":["ㅂㅓ","ㅎㅗ","2","ㄷㅏ","ㅈㅏ","ㅂㅜ","1"]};
+function find(T,from,w){const {A,st}=tkw(w),X=st?T[1]:T[0],L=A.length,ok=st?0:L>=8?2:L>=6?1:0,nn=NOTNEXT[w];
+ for(let i=from;i+L<=X.length;i++){let m=0;for(let k=0;k<L&&m<=ok;k++)if(X[i+k]!==A[k])m++;if(m<=ok&&!(nn&&(nn.includes(T[0][i+L])||(w==="하나"&&T[0][i-1]==="ㄴㅏ"&&T[0][i-2]==="ㅎㅏ"))))return i}return -1}
+let nxt=0,prog=[],rec=null,lis=false;
+function resetCue(){const c=CUE[nxt];prog=c?c.paths.map(()=>({stp:0,cnt:0,last:0})):[];cueText()}
 function cueText(){
  if(nxt>=SETS.length){$("pn").textContent="끝";$("pc").textContent="";return}
  $("pn").textContent=`${nxt+1+OFF} ${SETS[nxt].k}`;
  const c=CUE[nxt];
  if(!c){$("pc").textContent="· 처음은 직접 누르기(버튼이나 스페이스바)";return}
- const st=c.st.map((x,j)=>{const t=`"${x[0][0]}"${x[1]>1?` ${x[1]}번째`:""}`;return j<stp?`✓${t}`:j===stp?`[${t}${x[1]>1?` ${cnt}/${x[1]}`:""}]`:t}).join(" → ");
+ // 화면에는 첫 번째 길만 보여 줌
+ const g=prog[0]||{stp:0,cnt:0},st=c.paths[0].map((x,j)=>{const t=`"${x[0][0]}"${x[1]>1?` ${x[1]}번째`:""}`;return j<g.stp?`✓${t}`:j===g.stp?`[${t}${x[1]>1?` ${g.cnt}/${x[1]}`:""}]`:t}).join(" → ");
  $("pc").textContent=`· 신호: ${c.say}  ${lis?st:""}`;
 }
-function resetCue(){stp=0;cnt=0;cueText()}
+// 다음 번호로 넘김. 신호 상태는 바로 넘기고, 소리 넘김이 아직 진행 중이면 소리만 잠깐 뒤에 함
 function pressSet(i){
  if(!ready||i<0||i>=SETS.length)return;
- if(cur>=0){if(busy){setTimeout(()=>pressSet(i),400);return}switchSet(i)}else start(i);
  nxt=i+1;resetCue();
+ const go=()=>{if(busy){setTimeout(go,400);return}if(cur>=0)switchSet(i);else start(i)};go();
 }
 function hear(txt){
  $("pht").textContent=txt;
  const c=CUE[nxt];if(!c||!lis)return;
- // 한 덩어리 말 안에서: 지금 단계 말이 있으면 1번만 세고, 단계가 채워지면 그 뒤 부분으로 다음 단계를 이어서 봄
- let t=txt.replace(/\s+/g,"");
- while(t){
-  const st=c.st[stp];let at=-1,len=0;
-  for(const w0 of st[0]){const w=w0.replace(/\s+/g,""),i=t.indexOf(w);if(i>=0&&(at<0||i<at)){at=i;len=w.length}}
-  if(at<0)break;
-  t=t.slice(at+len);
-  // 같은 문장이 두 덩어리로 끊겨 들려도 두 번 세지 않게, 같은 단계는 8초 안에 한 번만 셈
-  if(st[1]>1&&Date.now()-lastHit<(st[2]||8000))break;
-  lastHit=Date.now();cnt++;
-  if(cnt<st[1])break;
-  stp++;cnt=0;if(stp>=c.st.length){pressSet(nxt);return}
+ const T=tok(txt),now=Date.now();
+ // 길마다 따로: 한 덩어리 말 안에서 지금 단계 말을 찾으면 1번 세고, 그 뒤 부분으로 다음 단계를 이어서 봄
+ for(let p=0;p<c.paths.length;p++){
+  const path=c.paths[p],g=prog[p];let pos=0;
+  while(g.stp<path.length){
+   const st=path[g.stp];let at=-1,len=0;
+   for(const w of st[0]){const i=find(T,pos,w);if(i>=0&&(at<0||i<at)){at=i;len=tkw(w).A.length}}
+   if(at<0)break;
+   pos=at+len;
+   // 같은 문장이 두 덩어리로 끊겨 들려도 두 번 세지 않게, 여러 번 세는 단계는 정해진 시간 안에 한 번만 셈
+   if(st[1]>1&&now-g.last<(st[2]||8000))break;
+   g.last=now;g.cnt++;
+   if(g.cnt<st[1])break;
+   g.stp++;g.cnt=0;
+  }
+  if(g.stp>=path.length){pressSet(nxt);return}
  }
  cueText();
 }

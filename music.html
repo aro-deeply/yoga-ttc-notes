@@ -35,7 +35,7 @@ h1{font-size:26px;margin:0 0 4px}
 #pw{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 </style></head><body>
 <main>
-<h1>요가 TTC 실기시험 · 3조 음악</h1>
+<h1 id="ttl">요가 TTC 실기시험 · 3조 음악</h1>
 <p class="sub">번호를 한 번 누르면 그 세트 곡만 나와요. 세트 안 곡은 앞 곡이 잦아들면서 다음 곡이 이어지고, 세트가 끝나면 멈춰요.</p>
 <div id="err"></div>
 <div id="now"><div class="t"><b id="nt">대기 중</b><span id="ns">재생할 세트 번호를 누르세요</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="재생 위치"></div>
@@ -46,20 +46,24 @@ h1{font-size:26px;margin:0 0 4px}
 <div id="pw"><div id="yt"></div><div id="yt2"></div></div>
 <script>
 {
-const PL="PLSb3KPqKsSVU";
-// 플레이리스트 안 순서(0부터). 플레이리스트 위쪽 10곡 순서를 바꾸면 이 번호도 바꿔야 함
-const SETS=[
- {k:"환영",w:"C 미화",t:[["Okinawa","92914",0]]},
- {k:"웜업",w:"C 미화",t:[["Offering","Parijat",1]]},
- {k:"수리야나마스카라",w:"C 미화",t:[["Sekar","Jalan Jalan",2]]},
- {k:"설명세트",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
- {k:"플로우",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
- {k:"쿨다운",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
- {k:"사바아사나",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
-];
+// 조별 설정. 주소 끝 ?team=번호 로 고름(없으면 3조).
+// 곡의 세 번째 값: 숫자 = 그 조 유튜브 플레이리스트(pl) 안 순서(0부터), 글자 = 유튜브 영상 ID(플레이리스트 없이 바로 재생)
+const TEAMS={
+ "3":{n:"3조",pl:"PLSb3KPqKsSVU",sets:[
+  {k:"환영",w:"C 미화",t:[["Okinawa","92914",0]]},
+  {k:"웜업",w:"C 미화",t:[["Offering","Parijat",1]]},
+  {k:"수리야나마스카라",w:"C 미화",t:[["Sekar","Jalan Jalan",2]]},
+  {k:"설명세트",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
+  {k:"플로우",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
+  {k:"쿨다운",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
+  {k:"사바아사나",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
+ ]}
+};
+const TK=new URLSearchParams(location.search).get("team")||"3",TEAM=TEAMS[TK]||null;
+const PL=TEAM?TEAM.pl:"",SETS=TEAM?TEAM.sets:[];
 const FIN=8000,XF=10000,FOUT=8000,$=i=>document.getElementById(i);
 // 플레이어 두 개(A/B)를 번갈아 씀. 곡 끝 XF(10초) 전부터 다음 곡으로 넘김 시작
-let P=[null,null],act=0,ids=[],ready=false,okN=0,cur=-1,ti=0,busy=false,ended=new Set();
+let P=[null,null],act=0,ids=[],ready=false,okN=0,okP=false,cur=-1,ti=0,busy=false,ended=new Set();
 const vol=[0,0],fd=[null,null],sk=$("seek");let drag=false;
 // 재생 바: 끌어서 놓으면 그 위치로 이동. 겹쳐 넘어가는 중(busy)에는 잠금
 sk.addEventListener("input",()=>{drag=true});
@@ -74,7 +78,7 @@ function ramp(k,to,ms,done){
  const db=v=>v<=0?-45:Math.max(-45,20*Math.log10(v/100)),a=db(from),b=db(to);
  fd[k]=setInterval(()=>{const r=Math.min(1,(Date.now()-st)/ms),x=a+(b-a)*r;vol[k]=r>=1?to:(x<=-45?0:100*Math.pow(10,x/20));try{P[k].setVolume(Math.round(vol[k]))}catch(e){}if(r>=1){clearInterval(fd[k]);fd[k]=null;done&&done()}},40);
 }
-function idOf(i,j){return ids[SETS[i].t[j][2]]}
+function idOf(i,j){const v=SETS[i].t[j][2];return typeof v==="number"?ids[v]:v}
 // 점검용: 주소 끝에 #test 를 붙이면 세트 첫 곡(처음 누를 때)을 끝나기 20초 전부터 틀어 크로스페이드를 바로 들어 볼 수 있음
 const TEST=location.hash==="#test";
 const pt=[null,null];
@@ -108,7 +112,7 @@ function cross(){
 function err(t){$("err").style.display="block";$("err").textContent=t}
 const f=v=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
 function show(){
- if(cur<0){$("nt").textContent=ready?"대기 중":"불러오는 중…";$("ns").textContent=ready?"재생할 세트 번호를 누르세요":"플레이리스트를 불러오고 있어요";sk.value=0;sk.disabled=true;return}
+ if(cur<0){$("nt").textContent=ready?"대기 중":"불러오는 중…";$("ns").textContent=ready?"재생할 세트 번호를 누르세요":(PL?"플레이리스트를 불러오고 있어요":"플레이어를 준비하고 있어요");sk.value=0;sk.disabled=true;return}
  const s=SETS[cur];
  let d=0,c=0,tt="";try{d=P[act].getDuration()||0;c=P[act].getCurrentTime()||0;tt=P[act].getVideoData().title||""}catch(e){}
  $("nt").textContent=`${cur+1} ${s.k}`;
@@ -135,15 +139,18 @@ $("stop").addEventListener("click",()=>{if(cur<0)return;busy=true;$("stop").disa
 function onErr(k,e){if(k!==act||cur<0)return;const x=SETS[cur].t[ti][0];err(`"${x}" 재생 오류(코드 ${e.data}). 유튜브에서 다른 사이트 재생이 막힌 곡일 수 있어요.`);if(ti+1<SETS[cur].t.length){busy=true;setTimeout(cross,1000)}else finish()}
 function onState(k,e){if(e.data===0&&k===act&&cur>=0&&!busy){busy=true;if(ti+1<SETS[cur].t.length)cross();else finish()}}
 window.onYouTubeIframeAPIReady=()=>{
- P[0]=new YT.Player("yt",{width:200,height:120,playerVars:{playsinline:1,controls:0,rel:0,listType:"playlist",list:PL},
+ P[0]=new YT.Player("yt",{width:200,height:120,playerVars:PL?{playsinline:1,controls:0,rel:0,listType:"playlist",list:PL}:{playsinline:1,controls:0,rel:0},
   events:{onReady:()=>{
+    if(!PL){okP=true;if(++okN===2)ready=true;show();return}
     let n=0;const w=setInterval(()=>{n++;const l=P[0].getPlaylist&&P[0].getPlaylist();
-     if(l&&l.length){clearInterval(w);ids=l;P[0].stopVideo();if(++okN===2)ready=true;if(l.length<10)err(`플레이리스트에서 ${l.length}곡만 불러왔어요. 재생이 막힌 곡이 있으면 순서가 밀릴 수 있어요. 화면에 뜨는 곡 제목을 꼭 확인하세요.`);show()}
+     if(l&&l.length){clearInterval(w);ids=l;okP=true;P[0].stopVideo();if(++okN===2)ready=true;const need=Math.max(...SETS.flatMap(x=>x.t.map(y=>typeof y[2]==="number"?y[2]+1:0)));if(l.length<need)err(`플레이리스트에서 ${l.length}곡만 불러왔어요. 재생이 막힌 곡이 있으면 순서가 밀릴 수 있어요. 화면에 뜨는 곡 제목을 꼭 확인하세요.`);show()}
      else if(n>40){clearInterval(w);err("플레이리스트를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.")}},250)},
    onStateChange:e=>onState(0,e),onError:e=>onErr(0,e)}});
  P[1]=new YT.Player("yt2",{width:200,height:120,playerVars:{playsinline:1,controls:0,rel:0},
-  events:{onReady:()=>{if(++okN===2&&ids.length)ready=true;show()},onStateChange:e=>onState(1,e),onError:e=>onErr(1,e)}});
+  events:{onReady:()=>{if(++okN===2&&okP)ready=true;show()},onStateChange:e=>onState(1,e),onError:e=>onErr(1,e)}});
 };
+if(!TEAM){$("ttl").textContent="요가 TTC 실기시험 · 음악";err(`"${TK}" 조 설정이 없어요. 주소를 확인해 주세요. 있는 조: ${Object.keys(TEAMS).map(k=>TEAMS[k].n).join(", ")}`)}
+else{$("ttl").textContent=`요가 TTC 실기시험 · ${TEAM.n} 음악`;document.title=`실기 ${TEAM.n} 음악`}
 draw();show();
 const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.body.appendChild(s);
 }

@@ -137,7 +137,7 @@ const PL=TEAM?TEAM.pl:"",SETS=TEAM?TEAM.sets:[];
 const FIN=8000,XF=10000,FOUT=8000,$=i=>document.getElementById(i);
 // 플레이어 두 개(A/B)를 번갈아 씀. 곡 끝 XF(10초) 전부터 다음 곡으로 넘김 시작
 let P=[null,null],act=0,ids=[],ready=false,okN=0,okP=false,cur=-1,ti=0,busy=false,bt=0,ended=new Set();
-const vol=[0,0],fd=[null,null],sk=$("seek");let drag=false,wk="",wc=0;
+const vol=[0,0],fd=[null,null],sk=$("seek");let drag=false,wk="",wc=0,wn=0;
 // 재생 바: 끌어서 놓으면 그 위치로 이동. 겹쳐 넘어가는 중(busy)에는 잠금
 sk.addEventListener("input",()=>{drag=true});
 sk.addEventListener("change",()=>{drag=false;if(cur<0||busy)return;try{const d=P[act].getDuration();if(d>0){const t=Math.min(d-1,d*sk.value/1000);P[act].seekTo(t,true);wk=act+":"+cur+":"+ti;wc=t}}catch(e){}});
@@ -218,8 +218,8 @@ setInterval(()=>{
  // (유튜브가 이전 곡의 작은 소리를 기억해 새 곡에 적용하거나, 화면이 꺼졌다 켜져 타이머가 밀린 경우에 작게 남지 않게)
  if(!fd[act]&&!pt[act]){try{const w=Math.round(vol[act]);if(P[act].isMuted())P[act].unMute();if(Math.abs(P[act].getVolume()-w)>1)P[act].setVolume(w)}catch(e){}}
  let d=0,c=0;try{d=P[act].getDuration();c=P[act].getCurrentTime()}catch(e){}
- // 되감김 지킴이: 같은 곡이 재생 중에 저절로 처음(0초 부근)으로 돌아가면(유튜브 쪽 재로딩) 듣던 위치로 바로 되돌림
- {const key=act+":"+cur+":"+ti;if(key!==wk){wk=key;wc=c}else if(d>0&&c<3&&wc>10&&d-wc>15){try{P[act].seekTo(wc,true)}catch(e){}}else if(c>0&&Math.abs(c-wc)<5)wc=c}
+ // 되감김 지킴이: 같은 곡이 재생 중에 저절로 처음(0초 부근)으로 돌아가면(유튜브 쪽 재로딩) 듣던 위치로 한 번만 되돌림(되돌리기가 반복되지 않게)
+ {const key=act+":"+cur+":"+ti;if(key!==wk){wk=key;wc=c;wn=0}else if(d>0&&c<3&&wc>10&&d-wc>15&&wn<1){wn++;try{P[act].seekTo(wc,true)}catch(e){}}else if(c>0&&Math.abs(c-wc)<5)wc=c}
  if(!(d>0&&c>0))return;
  const left=(d-c)*1000,more=ti+1<SETS[cur].t.length||!!SETS[cur].lp;
  if(more&&left<XF){busy=true;cross()}

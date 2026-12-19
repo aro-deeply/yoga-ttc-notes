@@ -163,12 +163,12 @@ h1{font-size:23px;font-weight:800;color:#f4f6f8;letter-spacing:-.01em;margin:0 0
 // 곡의 세 번째 값: 숫자 = 그 조 유튜브 플레이리스트(pl) 안 순서(0부터), 글자 = 유튜브 영상 ID(플레이리스트 없이 바로 재생)
 const TEAMS={
  "3":{n:"3조",pl:"PLSb3KPqKsSVU",sets:[
-  {k:"환영",xf:15000,xlag:1,xin:6000,xout:8000,c:"수련생 들어오기 전에 미리 틀어 두기",w:"C 미화",dim:20,lp:true,t:[["Okinawa","92914",0]]},
-  {k:"웜업",xf:15000,xlag:1,xin:6000,xout:8000,c:"\"현자세 기울기로 들어갑니다\"",w:"C 미화",t:[["Offering","Parijat",1],["The Great Teaching","Parijat",10]]},
+  {k:"환영",xf:15000,xlag:0,xin:6000,xout:8000,c:"수련생 들어오기 전에 미리 틀어 두기",w:"C 미화",dim:20,lp:true,t:[["Okinawa","92914",0]]},
+  {k:"웜업",xf:15000,xlag:0,xin:6000,xout:8000,c:"\"현자세 기울기로 들어갑니다\"",w:"C 미화",t:[["Offering","Parijat",1],["The Great Teaching","Parijat",10]]},
   {k:"수리야나마스카라",c:"\"두 발 안쪽날은 11자로 내려놓습니다\"",w:"C 미화",t:[["Sekar","Jalan Jalan",2]]},
-  {k:"설명세트",xf:15000,xlag:1,xin:6000,xout:8000,c:"수리야 3세트 \"엉덩이 뒤로 위로 보내 아도무카스바아사나, 다운독\"",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
-  {k:"플로우",xf:15000,xlag:1,xin:6000,xout:8000,c:"설명세트 왼쪽 끝, 빈야사 후 \"내쉬며 견상자세\"",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
-  {k:"쿨다운",xf:15000,xlag:1,xin:10000,xout:8000,lv:70,in:20000,c:"플로우 왼쪽 끝, 빈야사 후 \"내쉬며 견상\"",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
+  {k:"설명세트",xf:15000,xlag:0,xin:6000,xout:8000,c:"수리야 3세트 \"엉덩이 뒤로 위로 보내 아도무카스바아사나, 다운독\"",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
+  {k:"플로우",xf:15000,xlag:0,xin:6000,xout:8000,c:"설명세트 왼쪽 끝, 빈야사 후 \"내쉬며 견상자세\"",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
+  {k:"쿨다운",xf:15000,xlag:0,xin:10000,xout:8000,lv:70,in:20000,c:"플로우 왼쪽 끝, 빈야사 후 \"내쉬며 견상\"",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
   {k:"사바아사나",lv:60,c:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
  ]}
 };
@@ -238,7 +238,7 @@ function idOf(i,j){const v=SETS[i].t[j][2];return typeof v==="number"?ids[v]:v}
 const TEST=location.hash==="#test";
 const pt=[null,null];
 // delay가 있으면 곡을 준비만 해 두었다가 delay 뒤에 처음부터 작게 시작
-function play(k,id,ms,delay){vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,LV(),ms)},delay);return}P[k].loadVideoById(id);if(!TEST){ramp(k,LV(),ms);return}
+function play(k,id,ms,delay,now){vol[k]=0;P[k].setVolume(0);P[k].unMute();clearTimeout(pt[k]);if(delay){P[k].cueVideoById(id);pt[k]=setTimeout(()=>{pt[k]=null;P[k].playVideo();ramp(k,LV(),ms)},delay);return}P[k].loadVideoById(id);if(!TEST||now){ramp(k,LV(),ms);return}
  // #test: 소리 없이 곡 끝 20초 전으로 먼저 옮긴 뒤에 커지게 함(옮기는 소리가 안 들리게)
  const w=setInterval(()=>{const d=P[k].getDuration();if(d>30){clearInterval(w);P[k].seekTo(d-20,true);setTimeout(()=>ramp(k,LV(),ms),600)}},200);setTimeout(()=>clearInterval(w),8000)}
 // 세트마다 소리 크기(lv, 없으면 100). 쿨다운 70, 사바아사나 60
@@ -273,7 +273,7 @@ function cross(){
  if(!id){finish();return}
  // 세트 안 곡 넘김만: xlag(기다림)·xin(커짐)·xout(잦아듦)이 있으면 그 값(환영 반복·웜업·설명세트·플로우: 바로 시작, 6초 커짐, 8초 잦아듦 / 쿨다운 10초 커짐)
  const S0=SETS[cur],xl=S0.xlag!=null?S0.xlag:LAG,xi=S0.xin||SIN(),xo=S0.xout||OUT;
- ti=nj;act=nx;play(nx,id,xi,xl);
+ ti=nj;act=nx;if(xl)play(nx,id,xi,xl);else play(nx,id,xi,0,true);
  ramp(old,0,xo,()=>{halt(old);busy=false});
  draw();
 }

@@ -126,12 +126,12 @@ h1{font-size:23px;font-weight:800;color:#f4f6f8;letter-spacing:-.01em;margin:0 0
 const TEAMS={
  "3":{n:"3조",pl:"PLSb3KPqKsSVU",sets:[
   {k:"환영",xf:15000,xlag:0,xin:6000,xout:8000,c:"수련생 들어오기 전에 미리 틀어 두기",w:"C 미화",dim:20,lp:true,t:[["Okinawa","92914",0]]},
-  {k:"웜업",xf:15000,xlag:0,xin:6000,xout:8000,c:"\"현자세 기울기로 들어갑니다\"",w:"C 미화",t:[["Offering","Parijat",1],["The Great Teaching","Parijat",10]]},
-  {k:"수리야나마스카라",c:"\"두 발 안쪽날은 11자로 내려놓습니다\"",w:"C 미화",t:[["Sekar","Jalan Jalan",2]]},
-  {k:"설명세트",xf:15000,xlag:0,xin:6000,xout:8000,c:"수리야 3세트 \"엉덩이 뒤로 위로 보내 아도무카스바아사나, 다운독\"",w:"C 미화",t:[["Funky Guru","Prem Joshua",3],["Sky Kisses Earth","Prem Joshua",4]]},
-  {k:"플로우",xf:15000,xlag:0,xin:6000,xout:8000,c:"설명세트 왼쪽 끝, 빈야사 후 \"내쉬며 견상자세\"",w:"C 미화",t:[["Cosmo-Bali-Tan","Prem Joshua",5],["Dance of Kali","Prem Joshua",6]]},
-  {k:"쿨다운",xf:15000,xlag:0,xin:10000,xout:8000,lv:70,in:20000,c:"플로우 왼쪽 끝, 빈야사 후 \"내쉬며 견상\"",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",7],["Tvameva","Sudha & Maneesh de Moor",8]]},
-  {k:"사바아사나",lv:60,c:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",w:"B 이현",t:[["Journey to Peace","Liquid Mind",9]]}
+  {k:"웜업",xf:15000,xlag:0,xin:6000,xout:8000,c:"\"현자세 기울기로 들어갑니다\"",w:"C 미화",t:[["Offering","Parijat",1],["The Great Teaching","Parijat",2]]},
+  {k:"수리야나마스카라",c:"\"두 발 안쪽날은 11자로 내려놓습니다\"",w:"C 미화",t:[["Sekar","Jalan Jalan",3]]},
+  {k:"설명세트",xf:15000,xlag:0,xin:6000,xout:8000,c:"수리야 3세트 \"엉덩이 뒤로 위로 보내 아도무카스바아사나, 다운독\"",w:"C 미화",t:[["Black Mesa","",4],["Cloud Mountain","",5]]},
+  {k:"플로우",xf:15000,xlag:0,xin:6000,xout:8000,c:"설명세트 왼쪽 끝, 빈야사 후 \"내쉬며 견상자세\"",w:"C 미화",t:[["Funky Guru","Prem Joshua",6],["Cosmo-Bali-Tan","Prem Joshua",7]]},
+  {k:"쿨다운",xf:15000,xlag:0,xin:10000,xout:8000,lv:70,in:20000,c:"플로우 왼쪽 끝, 빈야사 후 \"내쉬며 견상\"",w:"B 이현",t:[["Ocean of My Dreams","Mirabai Ceiba",8],["Tvameva","Sudha & Maneesh de Moor",9]]},
+  {k:"사바아사나",lv:60,c:"\"두 손 두발 풀어 바닥에 편안히 내려둡니다\"",w:"B 이현",t:[["Journey to Peace","Liquid Mind",10]]}
  ]}
 };
 const TK=new URLSearchParams(location.search).get("team")||"3",TEAM=TEAMS[TK]||null;
@@ -147,7 +147,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 function draw(){
  {const db=$("dim");if(db){const on=!db.dataset.off&&cur>=0&&SETS[cur]&&SETS[cur].dim;db.style.display=on?"inline-block":"none";db.disabled=!!dimmed;db.textContent=dimmed?"인사용으로 낮춤":"인사 시작: 소리 "+DV()+"%로"}}
  {const vc=$("vc");if(vc){vc.style.display=!vc.dataset.off&&cur>=0?"inline-flex":"none";if(cur>=0){const s=SETS[cur],d=dimmed&&s.dim?s.dim:(s.lv||100),v=LV();$("vv").textContent=v+"%";$("vd").textContent=v!==d?"(기본 "+d+"%)":""}}}
- $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><div class="h"><span class="n">${i+1}</span><span class="k">${esc(s.k)}</span><span class="w">누름: ${esc(s.w)}</span></div>${s.c?`<div class="c">▸ ${esc(s.c)}</div>`:""}<ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])} · ${esc(x[1])}</li>`).join("")}</ul></button>`).join("");
+ $("sets").innerHTML=SETS.map((s,i)=>`<button class="s${i===cur?" on":""}${ended.has(i)&&i!==cur?" done":""}" data-i="${i}"><div class="h"><span class="n">${i+1}</span><span class="k">${esc(s.k)}</span><span class="w">누름: ${esc(s.w)}</span></div>${s.c?`<div class="c">▸ ${esc(s.c)}</div>`:""}<ul>${s.t.map((x,j)=>`<li class="${i===cur&&j===ti?"p":""}">${esc(x[0])}${x[1]?" · "+esc(x[1]):""}</li>`).join("")}</ul></button>`).join("");
 }
 function ramp(k,to,ms,done){
  clearInterval(fd[k]);const from=vol[k],st=Date.now();
